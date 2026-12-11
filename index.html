@@ -7,6 +7,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@300;400;500;600&family=Syne:wght@700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./style/style.css">
+    <link rel="stylesheet" href="./style/motion.css">
     <style>
         .hero {
             min-height: 100vh;
@@ -209,7 +210,7 @@
 </head>
 <body>
     <header class="cabecalho">
-        <div class="cabecalho__logo"><span class="logo-prefix">rc</span><span class="logo-dot">.</span>dev</div>
+        <a class="cabecalho__logo brand-avatar" href="index.html"><img src="./assets/img.jpg" alt="" width="32" height="32"><span><span class="logo-prefix">rc</span><span class="logo-dot">.</span>dev</span></a>
         <nav class="cabecalho__menu">
             <a class="cabecalho__menu__link active" href="index.html">Home</a>
             <a class="cabecalho__menu__link" href="about.html">Sobre</a>
@@ -268,22 +269,13 @@
                 </a>
             </div>
         </section>
-        <div class="hero__visual">
-            <div class="perfil-card">
-                <div class="perfil-card__img-wrapper">
-                    <img src="./assets/img.jpg" alt="Foto de perfil de Rubens Costa">
-                    <div class="perfil-card__info">
-                        <div class="perfil-card__nome">Rubens Costa</div>
-                        <div class="perfil-card__cargo">// Data Analyst · TGG</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+        <div class="hero__visual data-visual" aria-label="Fluxo ilustrativo de dados"><div class="data-panel"><div class="data-label">01 / DATA PIPELINE</div><div class="data-node">EXTRACT <small>SAP · SQL · APIs</small></div><div class="data-connector"></div><div class="data-node">TRANSFORM <small>Python · ETL</small></div><div class="data-connector"></div><div class="data-node">VISUALIZE <small>Power BI · Insights</small></div><div class="data-label">FLUXO CONCEITUAL</div></div></div>
     </main>
 
     <footer class="rodape">
         <span class="rodape__mono">rubens.costa</span>
         <span>© 2025 — Guarujá, SP</span>
     </footer>
+    <script src="./scripts/motion.js" defer></script>
 </body>
 </html>
