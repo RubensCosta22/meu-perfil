@@ -21,17 +21,12 @@
   const filters=document.querySelectorAll('.filter-tab');
   const cards=document.querySelectorAll('.projects-grid .project-card');
   if(filters.length && cards.length) {
-    const classify=(card)=>{
-      const s=card.textContent.toLowerCase();
-      return { 'Power BI':/power bi|dax/.test(s),'SQL / Python':/python|pandas|sql|etl/.test(s),'Financeiro':/budget|forecast|financeiro|financeira|custos|orçamento|variações/.test(s) };
-    };
     filters.forEach(btn=>{
       btn.type='button';btn.setAttribute('aria-pressed',String(btn.classList.contains('active')));
       btn.addEventListener('click',()=>{
-        const name=btn.textContent.trim();
+        const selected=btn.dataset.filter||btn.textContent.trim();
         filters.forEach(x=>{const active=x===btn;x.classList.toggle('active',active);x.setAttribute('aria-pressed',String(active))});
-        cards.forEach(card=>{card.hidden=name!=='Todos'&&!classify(card)[name]});
-        const wip=document.querySelector('.projects-grid .wip-card');if(wip)wip.hidden=name!=='Todos';
+        cards.forEach(card=>{const categories=(card.dataset.category||'').split(',');card.hidden=selected!=='Todos'&&!categories.includes(selected)});
       });
     });
   }
