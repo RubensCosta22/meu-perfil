@@ -5,10 +5,33 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import DataField from './data-field';
 import ProjectPreview, { projects } from './project-preview';
+import { cases } from './cases';
 import SolutionFlows from './solution-flows';
 import './home.css';
 
 const filters = ['Todos', 'Dashboards', 'Aplicações', 'Engenharia de dados'];
+const journeys: Record<string, Record<string, string>> = {
+  'rhc-training': {
+    'Planejar treino': 'Organizar os exercícios e as séries previstas para a sessão.',
+    'Registrar séries': 'Registrar carga e repetições efetivamente realizadas.',
+    'Salvar histórico': 'Vincular os registros à conta e à sessão de treino.',
+    'Acompanhar evolução': 'Consultar o histórico para orientar a progressão de carga.',
+  },
+  'h-ntrip': {
+    'Criar viagem': 'Reunir os participantes em um espaço privado.',
+    'Planejar roteiro': 'Organizar os compromissos de cada dia.',
+    'Controlar gastos': 'Consultar os gastos junto ao orçamento da viagem.',
+    'Compartilhar tarefas': 'Acompanhar os preparativos em um checklist compartilhado.',
+    'Organizar memórias': 'Guardar documentos e fotos no espaço da viagem.',
+  },
+  inspecto: {
+    'Definir critérios': 'Preparar o questionário usado para avaliar a inspeção.',
+    'Registrar inspeção': 'Associar respostas e evidências aos critérios avaliados.',
+    'Calcular pontuação': 'Consolidar as respostas para comparar os critérios.',
+    'Analisar evidências': 'Processar a análise assistida em uma fila independente da interface.',
+    'Acompanhar resultados': 'Consultar o histórico de inspeções e as não conformidades.',
+  },
+};
 const commands: Record<string, string> = {
   help: 'help · about · skills · projects · clear',
   about: 'Rubens Costa · Engenharia de dados, BI e automação.',
@@ -54,12 +77,18 @@ export default function Home() {
     const motion = gsap.matchMedia(root);
     motion.add('(prefers-reduced-motion: no-preference)', () => {
       const select = gsap.utils.selector(root);
-      for (const project of select('.work-feature')) {
+      for (const project of select('.case-chapter')) {
         const timeline = gsap.timeline({
           scrollTrigger: { trigger: project, start: 'top 96%', end: 'top 56%', scrub: true },
         });
         timeline.fromTo(project.querySelector('.work-copy'), { y: 12 }, { y: 0, ease: 'none' }, 0);
         timeline.fromTo(project.querySelector('.work-figure'), { y: 18 }, { y: 0, ease: 'none' }, 0);
+        for (const beat of project.querySelectorAll('.chapter-beat')) {
+          gsap.fromTo(beat, { y: 28, opacity: 0.55 }, {
+            y: 0, opacity: 1, ease: 'none',
+            scrollTrigger: { trigger: beat, start: 'top 98%', end: 'top 70%', scrub: true },
+          });
+        }
       }
       ScrollTrigger.refresh();
     });
@@ -115,8 +144,33 @@ export default function Home() {
             ))}
           </div>
           <p className="home-sr" role="status">{visibleProjects.length} {visibleProjects.length === 1 ? 'projeto exibido' : 'projetos exibidos'}</p>
-          <div className="work-gallery">
-            {visibleProjects.map(project => <ProjectPreview key={project.slug} project={project} />)}
+          <div className="chapter-list">
+            {visibleProjects.map(project => {
+              const study = cases.find(item => item.slug === project.slug)!;
+              const publicPanel = ['performance-operacional', 'rhc-analytics'].includes(study.slug);
+              return (
+                <div className="case-chapter" key={study.slug}>
+                  <ProjectPreview project={project} />
+                  <div className="chapter-beat chapter-story">
+                    <div><p className="home-kicker">O problema</p><h3>{study.headline}</h3><p>{study.problem}</p></div>
+                    <div><p className="home-kicker">A decisão</p><p>{study.decision}</p><p>{study.solution}</p></div>
+                  </div>
+                  <div className="chapter-beat chapter-end">
+                    <h4>{publicPanel ? 'Explore o painel' : 'Percurso no aplicativo'}</h4>
+                    {publicPanel ? <ol>{study.flow.map(step => <li key={step}>{step}</li>)}</ol> :
+                      <div className="journey-steps">{study.flow.map((step, index) => (
+                        <details key={step} open={index === 0}>
+                          <summary>{step}</summary><p>{journeys[study.slug]?.[step]}</p>
+                        </details>
+                      ))}</div>}
+                    {publicPanel ? <>
+                      <a href={study.demo} target="_blank" rel="noreferrer">Abrir painel em outra aba ↗</a>
+                      <iframe title={study.title + ' — painel público'} loading="lazy" src={study.demo} referrerPolicy="no-referrer" />
+                    </> : <p>{study.application}</p>}
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
 

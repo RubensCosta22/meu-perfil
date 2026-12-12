@@ -295,3 +295,20 @@ html:has(.capture-dialog[open]) { overflow: hidden; }
   .hero-footer { letter-spacing: 0; }
 }
 .hero-network { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: #9bbd97; stroke: #d7f889; stroke-width: 1; } @media (hover: none) { .hero-network { visibility: hidden; } }
+
+.chapter-list { display: grid; gap: clamp(48px,8vw,120px); }
+.case-chapter { min-width: 0; border-bottom: 1px solid #788171; }
+.case-chapter .work-feature { grid-template-columns: minmax(0,.8fr) minmax(0,1.2fr); grid-template-rows: auto; }
+.chapter-story { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(24px,6vw,96px); padding: clamp(36px,7vw,96px) 0; }
+.chapter-story h3 { font-size: clamp(28px,4vw,64px); letter-spacing: -.055em; line-height: 1.03; }
+.chapter-story p:not(.home-kicker), .chapter-end p { max-width: 54ch; font-size: clamp(16px,1.45vw,22px); line-height: 1.55; margin-top: 14px; }
+.chapter-story .home-kicker { margin-bottom: 14px; }
+.chapter-end { background: #18251c; color: #f2f2e9; padding: clamp(18px,3.5vw,54px); }
+.chapter-end h4 { margin: 0; font-size: clamp(24px,3vw,44px); }
+.chapter-end ol { display: flex; flex-wrap: wrap; gap: 8px 30px; padding-left: 20px; line-height: 1.6; }
+.chapter-end a { display: inline-flex; align-items: center; min-height: 44px; color: #d7f889; }
+.chapter-end iframe { display: block; width: 100%; height: clamp(360px,58svh,650px); border: 0; background: white; }
+@media(max-width:760px) {
+  .case-chapter .work-feature[data-project], .chapter-story { grid-template-columns: minmax(0,1fr); }
+}
+.journey-steps { margin-top: 22px; } .journey-steps details { border-top: 1px solid #728477; padding: 6px 0; } .journey-steps summary { cursor: pointer; padding: 12px 0; } .journey-steps details p { margin: 0 0 12px; }
