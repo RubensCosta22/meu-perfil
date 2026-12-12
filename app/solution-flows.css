@@ -1,0 +1,172 @@
+.home-solutions {
+  background: #101815;
+}
+.solutions-intro .home-kicker { color: var(--acid); margin-bottom: 24px; }
+.home-shell .solution-flow {
+  --flow-accent: #d7f889;
+  --flow-muted: #c5d3c8;
+  display: grid;
+  grid-template-columns: minmax(220px, .55fr) minmax(0, 1.45fr);
+  gap: clamp(24px, 5vw, 88px);
+  padding: clamp(24px, 4vw, 60px) 0 0;
+  margin-top: clamp(40px, 6vw, 90px);
+  border: 0;
+  border-top: 1px solid #607265;
+  border-radius: 0;
+  background: none;
+  scroll-margin-top: 80px;
+}
+.solution-flow p { color: var(--flow-muted); line-height: 1.55; }
+.solution-flow .home-kicker { color: var(--flow-accent); }
+.solution-flow .flow-story h3 {
+  font-size: clamp(32px, 4.25vw, 68px);
+  line-height: .98;
+  letter-spacing: -.065em;
+  font-weight: 500;
+  margin: 16px 0 18px;
+}
+.flow-story > p:not(.home-kicker) { font-size: clamp(16px, 1.4vw, 20px); max-width: 40ch; }
+.flow-actions { margin-top: 22px; display: flex; align-items: flex-start; flex-direction: column; gap: 6px; }
+.solution-flow .flow-actions a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  margin: 0;
+  border-bottom: 1px solid #748b7a;
+  color: var(--paper);
+  font-size: 14px;
+  font-weight: 650;
+}
+.solution-flow .flow-actions a:hover { color: var(--flow-accent); }
+.solution-flow .flow-action {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  width: fit-content;
+  min-height: 44px;
+  padding: 8px 13px;
+  background: var(--flow-accent);
+  border-color: var(--flow-accent);
+  color: var(--ink);
+  border-radius: 2px;
+  text-align: left;
+}
+.solution-flow .flow-action:hover { background: #efffc9; border-color: #efffc9; }
+.solution-flow :focus-visible { outline-color: var(--flow-accent); }
+.solution-flow .flow-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.flow-steps button {
+  color: var(--paper);
+  border: 0;
+  border-top: 2px solid #6b8372;
+  background: #1b2a22;
+  width: 100%;
+  padding: 10px clamp(6px, 1vw, 14px);
+  min-height: 48px;
+  border-radius: 0;
+  text-align: left;
+}
+.flow-steps button:hover { background-color: #264032; }
+.flow-steps button[aria-pressed="true"] { color: var(--flow-accent); border-color: var(--flow-accent); background: #273a2a; }
+.flow-steps span { color: var(--flow-accent); margin-right: 3px; font: 11px var(--mono); }
+.flow-step-copy, .training-stage { padding: clamp(16px, 2.2vw, 32px) 0; }
+.flow-step-copy h4, .training-stage h4 {
+  margin: 0 0 8px;
+  font-weight: 550;
+  font-size: clamp(22px, 2.5vw, 36px);
+  line-height: 1.12;
+  letter-spacing: -.045em;
+}
+.flow-step-copy p, .training-stage p { max-width: 68ch; }
+.flow-original { margin: 0; }
+.flow-original img { display: block; width: 100%; height: auto; background: #26372d; border: 1px solid #748b7a; }
+.flow-original figcaption { padding-top: 10px; color: var(--flow-muted); font: 12px/1.5 var(--mono); }
+.flow-live { border: 1px solid #748b7a; background: #f5f7f8; scroll-margin-top: 90px; }
+.flow-live-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 8px;
+  background: #21362b;
+}
+.flow-live-header p { padding-left: 4px; font: 12px/1.5 var(--mono); }
+.flow-live-header > div { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.flow-live-header a { display: inline-flex; align-items: center; min-height: 44px; margin: 0; color: var(--paper); font-size: 13px; }
+.flow-live-header a:hover { color: var(--flow-accent); }
+.flow-live-header button {
+  color: var(--paper);
+  background: var(--night);
+  border-color: #748b7a;
+  min-height: 44px;
+  flex-shrink: 0;
+  padding: 8px;
+  border-radius: 2px;
+}
+.flow-live iframe { display: block; width: 100%; border: 0; height: clamp(440px, 65svh, 760px); }
+.home-shell .training-flow { --flow-accent: #bfe1ff; }
+.training-flow .flow-actions { flex-direction: row; flex-wrap: wrap; column-gap: 16px; }
+.training-flow .flow-actions a:first-child { color: var(--flow-accent); }
+.training-flow .flow-step-copy, .training-flow .training-stage { padding-bottom: 0; }
+.training-flow .flow-action:hover { background: #e1efff; border-color: #e1efff; }
+.training-caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 16px;
+  justify-content: space-between;
+  padding-bottom: 14px;
+}
+.training-caption p:last-child { font-size: 13px; }
+.training-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, .7fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+.training-form label { display: grid; gap: 6px; font-size: 13px; font-weight: 650; }
+.training-form input, .training-form select {
+  width: 100%;
+  min-height: 44px;
+  border: 1px solid #758c8a;
+  border-radius: 2px;
+  background: #111e1a;
+  color: var(--paper);
+  padding: 8px;
+  font: 16px Arial, sans-serif;
+}
+.training-form button { grid-column: 1 / -1; }
+.training-stage .training-feedback { margin-top: 14px; color: var(--flow-accent); }
+.flow-counts {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0;
+}
+.flow-counts div { border-top: 1px solid #607265; padding-top: 8px; }
+.flow-counts dt { font-size: 13px; color: var(--flow-muted); }
+.flow-counts dd { margin: 2px 0 0; font-size: 28px; }
+.training-stage .training-volume { margin: 16px 0; font-size: 14px; }
+.training-volume strong { color: var(--flow-accent); font-size: clamp(22px, 2.6vw, 38px); margin-right: 5px; }
+.training-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+.training-table th, .training-table td { border-top: 1px solid #607265; padding: 10px 4px; font-weight: 500; }
+.training-table :is(th,td):not(:first-child) { text-align: right; }
+.training-table thead { color: var(--flow-muted); }
+@media (max-width: 760px) {
+  .home-shell .solution-flow { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 410px) {
+  .flow-steps span { display: block; margin: 0 0 4px; }
+  .flow-steps button { min-height: 56px; font-size: 12px; }
+  .training-form { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .training-form label:first-child { grid-column: 1 / -1; }
+  .flow-counts dt { min-height: 32px; }
+}

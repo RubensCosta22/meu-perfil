@@ -1,3 +1,6 @@
+export const operationalDemoUrl = 'https://dashboard-de-performance-operacional.onrender.com';
+export const trainingReportUrl = 'https://app.powerbi.com/view?r=eyJrIjoiNzcwYTIzZTktNzY5Ni00ZTM1LWFkNTEtZWRkODRmYWM0MzczIiwidCI6IjUzM2FlNjZjLTI1NjktNGNjNS04YTZkLThiMDdhOWFlNzBlMyJ9';
+
 export const cases = [
   {
     "slug": "performance-operacional",
@@ -21,7 +24,7 @@ export const cases = [
     "result": "Segundo a documentação do projeto, atualização diária de 3 horas para tempo real e mensal de 24 horas para tempo real. Dados públicos fictícios.",
     "application": "Logística, produção e operações que precisam acompanhar produtividade e gargalos.",
     "stack": "Python · Flask · OpenPyXL",
-    "demo": "https://dashboard-de-performance-operacional.onrender.com"
+    "demo": operationalDemoUrl
   },
   {
     "slug": "rhc-training",
@@ -72,7 +75,7 @@ export const cases = [
     "result": "Relatório com visão geral e progressão por exercício. Atualização por snapshot, ainda com etapas manuais.",
     "application": "Negócios com sistemas que geram dados mas precisam de indicadores confiáveis e rastreáveis.",
     "stack": "Python · Pandas · Parquet · Power BI",
-    "demo": "https://app.powerbi.com/view?r=eyJrIjoiNzcwYTIzZTktNzY5Ni00ZTM1LWFkNTEtZWRkODRmYWM0MzczIiwidCI6IjUzM2FlNjZjLTI1NjktNGNjNS04YTZkLThiMDdhOWFlNzBlMyJ9"
+    "demo": trainingReportUrl
   },
   {
     "slug": "h-ntrip",

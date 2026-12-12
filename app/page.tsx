@@ -4,12 +4,11 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import DataField from './data-field';
-import Pipeline from './pipeline';
 import ProjectPreview, { projects } from './project-preview';
+import SolutionFlows from './solution-flows';
 import './home.css';
 
 const filters = ['Todos', 'Dashboards', 'Aplicações', 'Engenharia de dados'];
-const values = [12, 14, 13, 16, 15, 14, 17, 15, 13, 16, 14, 17];
 const commands: Record<string, string> = {
   help: 'help · about · skills · projects · clear',
   about: 'Rubens Costa · Engenharia de dados, BI e automação.',
@@ -20,12 +19,9 @@ const commands: Record<string, string> = {
 export default function Home() {
   const root = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState(filters[0]);
-  const [period, setPeriod] = useState('12');
   const [command, setCommand] = useState('');
   const [history, setHistory] = useState<string[]>(['Digite help para começar.']);
   const visibleProjects = projects.filter(project => filter === 'Todos' || project.category === filter);
-  const sample = values.slice(0, Number(period));
-  const total = sample.reduce((sum, value) => sum + value, 0);
 
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
@@ -88,7 +84,7 @@ export default function Home() {
         <nav aria-label="Navegação principal">
           <a href="#projetos">Projetos</a>
           <a href="#sobre">Sobre</a>
-          <a href="#lab">Lab</a>
+          <a href="#lab">Fluxos</a>
           <a className="header-contact" href="#contato">Contato <span aria-hidden="true">↗</span></a>
         </nav>
       </header>
@@ -139,28 +135,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="home-lab" id="lab" aria-labelledby="lab-title">
-          <p className="home-kicker">Laboratório</p>
-          <h2 id="lab-title">Dados em <em>prática.</em></h2>
-          <div className="lab-layout">
-            <article className="lab-card">
-              <h3>Performance operacional</h3>
-              <label htmlFor="period">Período demonstrativo</label>
-              <select id="period" value={period} onChange={event => setPeriod(event.target.value)}>
-                <option value="7">7 dias</option><option value="12">12 dias</option>
-              </select>
-              <div className="lab-metrics" aria-live="polite">
-                <div><span>Descargas simuladas</span><strong>{(total * 28).toLocaleString('pt-BR')}</strong></div>
-                <div><span>Produtividade simulada</span><strong>{(total / sample.length).toLocaleString('pt-BR', { maximumFractionDigits: 1 })} vag/h</strong></div>
-              </div>
-              <div className="bars" role="img" aria-label={`Produtividade diária simulada em vagões por hora: ${sample.join(', ')}`}>
-                {sample.map((value, index) => <div key={index} style={{ height: value * 5 + '%' }} title={value + ' vag/h'} />)}
-              </div>
-              <p>Dados sintéticos de demonstração.</p>
-            </article>
-            <div className="lab-pipeline"><h3>Pipeline ETL</h3><Pipeline /></div>
-          </div>
-        </section>
+        <SolutionFlows />
 
         <section className="home-terminal" id="terminal" aria-labelledby="terminal-title">
           <div><p className="home-kicker">Terminal</p><h2 id="terminal-title">Explore por <em>comandos.</em></h2></div>

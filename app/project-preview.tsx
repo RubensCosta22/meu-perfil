@@ -80,6 +80,12 @@ export default function ProjectPreview({ project }: { project: Project }) {
           <Link href={`/projetos/${project.slug}/`} prefetch={false} aria-label={`Estudo de caso: ${project.title}`}>
             Estudo de caso <span aria-hidden="true">↗</span>
           </Link>
+          {project.slug === 'performance-operacional' && (
+            <a className="work-flow-link" href="#fluxo-operacional">Fluxo e demo <span aria-hidden="true">↓</span></a>
+          )}
+          {project.slug === 'rhc-analytics' && (
+            <a className="work-flow-link" href="#fluxo-treino">Do app ao Power BI <span aria-hidden="true">↓</span></a>
+          )}
         </div>
       </div>
       <figure className="work-figure">
