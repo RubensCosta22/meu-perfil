@@ -39,6 +39,14 @@ const commands: Record<string, string> = {
   projects: projects.map(project => project.title).join(' · '),
 };
 
+const decisions: Record<string, [string, string, string]> = {
+  'rhc-analytics': ['Preservar o catálogo', 'Até os exercícios nunca executados continuam no histórico de referência.', 'Sessões, execuções e séries têm contagens próprias.'],
+  'performance-operacional': ['Aproveitar o histórico', 'Os registros existentes em Excel alimentam a primeira versão do painel.', 'A arquitetura permite migrar o armazenamento para um banco de dados.'],
+  'rhc-training': ['Partir das séries realizadas', 'Cada pessoa registra cargas e repetições no seu histórico privado.', 'As repetições realizadas orientam a próxima sugestão de carga.'],
+  'h-ntrip': ['Separar cada viagem', 'Documentos e fotos ficam no espaço privado da viagem.', 'O papel de cada participante define seu acesso.'],
+  inspecto: ['Manter a inspeção em andamento', 'A análise das evidências entra em uma fila de processamento.', 'A interface continua disponível enquanto a análise é executada.'],
+};
+
 function ProjectStory({ project }: { project: typeof projects[number] }) {
   const track = useRef<HTMLDivElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -75,15 +83,14 @@ function ProjectStory({ project }: { project: typeof projects[number] }) {
       <div className="story-heading"><h3>{project.title}</h3><a href={'/projetos/' + project.slug + '/'}>Estudo de caso ↗</a></div>
       <div className="story-progress" aria-hidden="true">{labels.map((label, i) => <i key={label} className={i <= scene ? 'lit' : ''} />)}</div>
       <div key={scene} className={'story-frame frame-' + scene}>
-        <div className="story-caption"><p className="home-kicker">{labels[scene]}</p>
+        {scene === 2 ? <div className="decision-sequence"><p className="home-kicker">A decisão</p><h4>{decisions[study.slug][0]}</h4><ol>{decisions[study.slug].slice(1).map(line => <li key={line}>{line}</li>)}</ol><small>{study.stack}</small></div> : <><div className="story-caption"><p className="home-kicker">{labels[scene]}</p>
           {scene === 0 && <><h4>{study.headline}</h4><p>{study.problem}</p></>}
           {scene === 1 && <><h4>{study.flow[0]}</h4><p>{study.solution}</p><p>{study.flow.join(' → ')}</p></>}
-          {scene === 2 && <><h4>Como foi construído</h4><p>{study.decision}</p><small>{study.stack}</small></>}
           {scene === 3 && (panel ? <><button aria-pressed={interactive} onClick={() => setInteractive(!interactive)}>{interactive ? 'Voltar à rolagem' : 'Interagir com o painel'}</button> <a href={study.demo} target="_blank" rel="noreferrer">Abrir em outra aba ↗</a></> :
             <div>{study.flow.map(step => <details key={step}><summary>{step}</summary>{journeys[study.slug]?.[step]}</details>)}</div>)}
         </div>
         {scene === 3 && panel ? <iframe title={study.title} src={study.demo} tabIndex={interactive ? 0 : -1} style={{pointerEvents: interactive ? 'auto' : 'none'}} /> :
-          <img src={'/showcase/' + capture.file + '.webp'} alt={capture.alt} loading="lazy" width={capture.width} height={capture.height} />}
+          <img src={'/showcase/' + capture.file + '.webp'} alt={capture.alt} loading="lazy" width={capture.width} height={capture.height} />}</>}
       </div>
     </div>
   </div>;
