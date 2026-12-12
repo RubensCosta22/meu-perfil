@@ -181,8 +181,9 @@ export default function DataField() {
       targetY = 1 - (event.clientY - rect.top) / rect.height * 2;
       const overlay = network.current;
       if (!overlay) return;
-      const px = event.clientX - rect.left;
-      const py = event.clientY - rect.top;
+      const bounds = overlay.getBoundingClientRect();
+      const px = event.clientX - bounds.left;
+      const py = event.clientY - bounds.top;
       for (const line of overlay.querySelectorAll('line')) {
         const nx = line.x1.baseVal.value;
         const ny = line.y1.baseVal.value;
@@ -225,9 +226,10 @@ export default function DataField() {
     }, { rootMargin: '-58px 0px 0px 0px' });
     intersectionObserver.observe(canvas);
 
+    const hero = canvas.closest<HTMLElement>('section') ?? canvas;
     restart.current = update;
-    canvas.addEventListener('pointermove', move);
-    canvas.addEventListener('pointerleave', leave);
+    hero.addEventListener('pointermove', move);
+    hero.addEventListener('pointerleave', leave);
     canvas.addEventListener('webglcontextlost', onLoss);
     canvas.addEventListener('webglcontextrestored', onRestore);
     document.addEventListener('visibilitychange', update);
@@ -241,8 +243,8 @@ export default function DataField() {
       restart.current = null;
       resizeObserver.disconnect();
       intersectionObserver.disconnect();
-      canvas.removeEventListener('pointermove', move);
-      canvas.removeEventListener('pointerleave', leave);
+      hero.removeEventListener('pointermove', move);
+      hero.removeEventListener('pointerleave', leave);
       canvas.removeEventListener('webglcontextlost', onLoss);
       canvas.removeEventListener('webglcontextrestored', onRestore);
       document.removeEventListener('visibilitychange', update);
@@ -258,9 +260,16 @@ export default function DataField() {
   }
 
   return (
-    <div className="hero-scene">
+    <><div className="hero-scene">
       <div className="scene-grid" aria-hidden="true"><i /><i /><i /><i /></div>
       <canvas ref={ref} aria-hidden="true" data-ready={ready} />
+
+      {ready && !reducedMotion && (
+        <button type="button" className="motion-toggle" onClick={toggleMotion}>
+          <span aria-hidden="true">{isPaused ? '▷' : 'Ⅱ'}</span> {isPaused ? 'Retomar animação' : 'Pausar animação'}
+        </button>
+      )}
+    </div>
       <svg ref={network} className="hero-network" aria-hidden="true" style={{ display: ready && !isPaused && !reducedMotion ? 'block' : 'none' }}>
         {Array.from({ length: 64 }, (_, i) => {
           const cx = ((i * 0.618034 % 1) * 96 + 2) + '%';
@@ -268,11 +277,6 @@ export default function DataField() {
           return <g key={i}><circle cx={cx} cy={cy} r="1.4" /><line x1={cx} y1={cy} style={{ opacity: 0 }} /></g>;
         })}
       </svg>
-      {ready && !reducedMotion && (
-        <button type="button" className="motion-toggle" onClick={toggleMotion}>
-          <span aria-hidden="true">{isPaused ? '▷' : 'Ⅱ'}</span> {isPaused ? 'Retomar animação' : 'Pausar animação'}
-        </button>
-      )}
-    </div>
+    </>
   );
 }
