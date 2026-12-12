@@ -1,3 +1,257 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
-export default function DataField(){const ref=useRef<HTMLCanvasElement>(null);const [available,setAvailable]=useState(true);useEffect(()=>{const canvas=ref.current;if(!canvas)return;const gl=canvas.getContext('webgl',{alpha:true,antialias:false});if(!gl){setAvailable(false);return}const vertex=`attribute vec3 a;uniform float t;uniform vec2 pointer;uniform float aspect;uniform float pixel;varying float glow;void main(){float u=a.x;float v=a.y;float r=0.63+0.20*cos(v+sin(u*3.0+t*.3));vec3 p=vec3(r*cos(u),0.22*sin(v),r*sin(u));p.y+=0.19*sin(u*2.0+t*.4);float ang=t*.13+pointer.x*.6; p.xz=mat2(cos(ang),-sin(ang),sin(ang),cos(ang))*p.xz;float tilt=.48+pointer.y*.3;p.yz=mat2(cos(tilt),-sin(tilt),sin(tilt),cos(tilt))*p.yz;float d=2.5/(3.1-p.z);gl_Position=vec4(p.x*d*1.65/max(aspect,1.0),p.y*d*1.65*min(aspect,1.0),0.0,1.0);gl_PointSize=pixel*(1.1+1.5*a.z)*d;glow=(.28+.72*a.z)*d;}`;const fragment=`precision mediump float;varying float glow;void main(){float d=length(gl_PointCoord-.5);float alpha=1.0-smoothstep(.12,.5,d);gl_FragColor=vec4(.30,.92,.84,alpha*glow*.75);}`;function shader(type:number,src:string){const s=gl!.createShader(type);if(!s)return null;gl!.shaderSource(s,src);gl!.compileShader(s);if(!gl!.getShaderParameter(s,gl!.COMPILE_STATUS)){gl!.deleteShader(s);return null}return s}const vs=shader(gl.VERTEX_SHADER,vertex),fs=shader(gl.FRAGMENT_SHADER,fragment),program=gl.createProgram();if(!vs||!fs||!program){setAvailable(false);return}gl.attachShader(program,vs);gl.attachShader(program,fs);gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS)){setAvailable(false);return}gl.useProgram(program);const count=matchMedia('(max-width:760px)').matches?12000:48000;const data=new Float32Array(count*3);for(let i=0;i<count;i++){data[i*3]=i*2.39996323%(Math.PI*2);data[i*3+1]=i*1.61803399%(Math.PI*2);data[i*3+2]=(i*0.754877666)%1}const buffer=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buffer);gl.bufferData(gl.ARRAY_BUFFER,data,gl.STATIC_DRAW);const a=gl.getAttribLocation(program,'a');gl.enableVertexAttribArray(a);gl.vertexAttribPointer(a,3,gl.FLOAT,false,0,0);const time=gl.getUniformLocation(program,'t'),pointer=gl.getUniformLocation(program,'pointer'),aspect=gl.getUniformLocation(program,'aspect'),pixel=gl.getUniformLocation(program,'pixel');gl.enable(gl.BLEND);gl.blendFunc(gl.SRC_ALPHA,gl.ONE);gl.clearColor(0,0,0,0);const motion=matchMedia('(prefers-reduced-motion: reduce)');let frame=0,visible=true,x=0,y=0,tx=0,ty=0;const start=performance.now();function draw(now:number){frame=0;if(!visible||document.hidden||!gl||!canvas)return;x+=(tx-x)*.05;y+=(ty-y)*.05;gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(time,motion.matches?0:(now-start)/1000);gl.uniform2f(pointer,x,y);gl.drawArrays(gl.POINTS,0,count);if(!motion.matches)frame=requestAnimationFrame(draw)}function restart(){cancelAnimationFrame(frame);draw(performance.now())}function resize(){if(!canvas||!gl)return;const d=Math.min(devicePixelRatio,1.75);canvas.width=Math.max(1,Math.round(canvas.clientWidth*d));canvas.height=Math.max(1,Math.round(canvas.clientHeight*d));gl.viewport(0,0,canvas.width,canvas.height);gl.uniform1f(aspect,canvas.width/canvas.height);gl.uniform1f(pixel,d);restart()}const ro=new ResizeObserver(resize);ro.observe(canvas);const io=new IntersectionObserver(e=>{visible=e[0].isIntersecting;restart()});io.observe(canvas);function move(e:PointerEvent){if(motion.matches)return;const b=canvas!.getBoundingClientRect();tx=(e.clientX-b.left)/b.width-.5;ty=(e.clientY-b.top)/b.height-.5}function leave(){tx=0;ty=0}function lost(e:Event){e.preventDefault();cancelAnimationFrame(frame);setAvailable(false)}canvas.addEventListener('pointermove',move);canvas.addEventListener('pointerleave',leave);canvas.addEventListener('webglcontextlost',lost);document.addEventListener('visibilitychange',restart);motion.addEventListener('change',restart);resize();return()=>{cancelAnimationFrame(frame);ro.disconnect();io.disconnect();canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerleave',leave);canvas.removeEventListener('webglcontextlost',lost);document.removeEventListener('visibilitychange',restart);motion.removeEventListener('change',restart);gl.deleteBuffer(buffer);gl.deleteProgram(program);gl.deleteShader(vs);gl.deleteShader(fs)}},[]);return <div className="field"><canvas ref={ref} aria-hidden="true"/>{!available&&<span>Visualização gráfica indisponível neste dispositivo</span>}</div>}
+
+import { useEffect, useRef, useState } from 'react';
+
+const vertex = `
+attribute vec3 seed;
+uniform float time;
+uniform vec2 pointer;
+uniform vec2 fit;
+uniform float pixelRatio;
+varying vec3 color;
+varying float intensity;
+
+mat2 rotate(float angle) {
+  return mat2(cos(angle), -sin(angle), sin(angle), cos(angle));
+}
+
+void main() {
+  float u = seed.x * 6.2831853;
+  float lane = floor(seed.y * 84.0) / 83.0;
+  float width = (lane - 0.5) * 2.0;
+  float roll = u * 1.5 + time * 0.23;
+  float radius = 0.76 + 0.11 * sin(3.0 * u + time * 0.27);
+  vec3 p = vec3(
+    (radius + width * 0.26 * cos(roll)) * cos(u),
+    (radius + width * 0.26 * cos(roll)) * sin(u),
+    width * 0.24 * sin(roll) + 0.21 * sin(2.0 * u + time * 0.30)
+  );
+  p.y *= 0.88;
+  p.xy = rotate(0.51 + time * 0.07) * p.xy;
+  p.xz = rotate(-0.28 + 0.52 * sin(time * 0.19)) * p.xz;
+  p.yz = rotate(0.37 + time * 0.09) * p.yz;
+
+  float perspective = 2.9 / (2.9 - p.z);
+  vec2 surface = p.xy * perspective;
+  vec2 away = surface - pointer / fit;
+  float wake = exp(-dot(away, away) * 6.4);
+  surface += (away * 0.36 + vec2(sin(roll), cos(roll)) * 0.07) * wake;
+  gl_Position = vec4(surface * fit * 0.94, 0.0, 1.0);
+  float spark = pow(seed.z, 14.0);
+  gl_PointSize = pixelRatio * mix(1.05, 2.6, spark) * perspective;
+  color = mix(vec3(0.21, 0.64, 0.55), vec3(0.86, 1.0, 0.41), smoothstep(-0.5, 0.7, p.y + p.z));
+  intensity = (0.24 + spark * 0.69) * smoothstep(-0.75, 0.52, p.z) + 0.12 + wake * 0.30;
+}
+`;
+
+const fragment = `
+precision mediump float;
+varying vec3 color;
+varying float intensity;
+void main() {
+  float alpha = 1.0 - smoothstep(0.08, 0.5, length(gl_PointCoord - 0.5));
+  gl_FragColor = vec4(color, alpha * intensity);
+}
+`;
+
+const desktopCount = 48000;
+const mobileCount = 12000;
+const widthQuery = '(max-width: 760px)';
+
+function createField(gl: WebGLRenderingContext) {
+  function compile(type: number, source: string) {
+    const shader = gl.createShader(type);
+    if (!shader) return null;
+    gl.shaderSource(shader, source);
+    gl.compileShader(shader);
+    if (gl.getShaderParameter(shader, gl.COMPILE_STATUS)) return shader;
+    gl.deleteShader(shader);
+    return null;
+  }
+
+  const shaders = [compile(gl.VERTEX_SHADER, vertex), compile(gl.FRAGMENT_SHADER, fragment)];
+  const program = gl.createProgram();
+  const buffer = gl.createBuffer();
+  const dispose = () => {
+    gl.deleteBuffer(buffer);
+    gl.deleteProgram(program);
+    shaders.forEach(shader => gl.deleteShader(shader));
+  };
+  if (!program || !buffer || shaders.some(shader => !shader)) {
+    dispose();
+    return null;
+  }
+  for (const shader of shaders) if (shader) gl.attachShader(program, shader);
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
+    dispose();
+    return null;
+  }
+
+  const seeds = new Float32Array(desktopCount * 3);
+  for (let i = 0; i < desktopCount; i++) {
+    seeds.set([i * 0.618033989 % 1, i * 0.754877666 % 1, i * 0.569840291 % 1], i * 3);
+  }
+  gl.useProgram(program);
+  gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
+  gl.bufferData(gl.ARRAY_BUFFER, seeds, gl.STATIC_DRAW);
+  const seed = gl.getAttribLocation(program, 'seed');
+  gl.enableVertexAttribArray(seed);
+  gl.vertexAttribPointer(seed, 3, gl.FLOAT, false, 0, 0);
+  gl.enable(gl.BLEND);
+  gl.blendFuncSeparate(gl.SRC_ALPHA, gl.ONE, gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
+  gl.clearColor(0, 0, 0, 0);
+
+  return {
+    dispose,
+    time: gl.getUniformLocation(program, 'time'),
+    pointer: gl.getUniformLocation(program, 'pointer'),
+    fit: gl.getUniformLocation(program, 'fit'),
+    pixelRatio: gl.getUniformLocation(program, 'pixelRatio'),
+  };
+}
+
+export default function DataField() {
+  const ref = useRef<HTMLCanvasElement>(null);
+  const paused = useRef(false);
+  const [ready, setReady] = useState(false);
+  const [isPaused, setPaused] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const restart = useRef<(() => void) | null>(null);
+
+  useEffect(() => {
+    const canvas = ref.current;
+    if (!canvas) return;
+    const gl = canvas.getContext('webgl', { alpha: true, antialias: false, powerPreference: 'low-power' });
+    if (!gl) return;
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const compact = matchMedia(widthQuery);
+    let field = createField(gl);
+    if (!field) return;
+
+    let visible = true;
+    let frame = 0;
+    let previousTime = 0;
+    let elapsed = 0;
+    let x = -4;
+    let y = -4;
+    let targetX = x;
+    let targetY = y;
+
+    function draw(now: number) {
+      frame = 0;
+      if (!field || !visible || document.hidden || !gl || gl.isContextLost()) return;
+      const moving = !paused.current && !motion.matches;
+      if (moving) {
+        if (previousTime) elapsed += Math.min((now - previousTime) / 1000, 0.05);
+        previousTime = now;
+        x += (targetX - x) * 0.15;
+        y += (targetY - y) * 0.15;
+      }
+      gl.clear(gl.COLOR_BUFFER_BIT);
+      gl.uniform1f(field.time, motion.matches ? 0 : elapsed);
+      gl.uniform2f(field.pointer, motion.matches ? -4 : x, motion.matches ? -4 : y);
+      gl.drawArrays(gl.POINTS, 0, compact.matches ? mobileCount : desktopCount);
+      if (moving) frame = requestAnimationFrame(draw);
+    }
+
+    function update() {
+      cancelAnimationFrame(frame);
+      previousTime = 0;
+      draw(performance.now());
+    }
+
+    function resize() {
+      if (!canvas || !gl || !field) return;
+      const ratio = Math.min(devicePixelRatio, compact.matches ? 1.25 : 1.6);
+      canvas.width = Math.max(1, Math.round(canvas.clientWidth * ratio));
+      canvas.height = Math.max(1, Math.round(canvas.clientHeight * ratio));
+      const aspect = canvas.width / canvas.height;
+      gl.viewport(0, 0, canvas.width, canvas.height);
+      gl.uniform2f(field.fit, Math.min(1, 1 / aspect), Math.min(1, aspect));
+      gl.uniform1f(field.pixelRatio, ratio);
+      update();
+    }
+
+    function move(event: PointerEvent) {
+      if (!canvas || event.pointerType === 'touch' || paused.current || motion.matches) return;
+      const rect = canvas.getBoundingClientRect();
+      targetX = (event.clientX - rect.left) / rect.width * 2 - 1;
+      targetY = 1 - (event.clientY - rect.top) / rect.height * 2;
+    }
+
+    function leave() {
+      targetX = targetY = -4;
+    }
+
+    function onMotionChange() {
+      setReducedMotion(motion.matches);
+      update();
+    }
+
+    function onLoss(event: Event) {
+      event.preventDefault();
+      cancelAnimationFrame(frame);
+      field = null;
+      setReady(false);
+    }
+
+    function onRestore() {
+      if (!gl) return;
+      field = createField(gl);
+      setReady(Boolean(field));
+      resize();
+    }
+
+    const resizeObserver = new ResizeObserver(resize);
+    resizeObserver.observe(canvas);
+    const intersectionObserver = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      update();
+    }, { rootMargin: '-58px 0px 0px 0px' });
+    intersectionObserver.observe(canvas);
+
+    restart.current = update;
+    canvas.addEventListener('pointermove', move);
+    canvas.addEventListener('pointerleave', leave);
+    canvas.addEventListener('webglcontextlost', onLoss);
+    canvas.addEventListener('webglcontextrestored', onRestore);
+    document.addEventListener('visibilitychange', update);
+    motion.addEventListener('change', onMotionChange);
+    setReducedMotion(motion.matches);
+    setReady(true);
+    resize();
+
+    return () => {
+      cancelAnimationFrame(frame);
+      restart.current = null;
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+      canvas.removeEventListener('pointermove', move);
+      canvas.removeEventListener('pointerleave', leave);
+      canvas.removeEventListener('webglcontextlost', onLoss);
+      canvas.removeEventListener('webglcontextrestored', onRestore);
+      document.removeEventListener('visibilitychange', update);
+      motion.removeEventListener('change', onMotionChange);
+      field?.dispose();
+    };
+  }, []);
+
+  function toggleMotion() {
+    paused.current = !paused.current;
+    setPaused(paused.current);
+    restart.current?.();
+  }
+
+  return (
+    <div className="hero-scene">
+      <div className="scene-grid" aria-hidden="true"><i /><i /><i /><i /></div>
+      <canvas ref={ref} aria-hidden="true" data-ready={ready} />
+      {ready && !reducedMotion && (
+        <button type="button" className="motion-toggle" onClick={toggleMotion}>
+          <span aria-hidden="true">{isPaused ? '▷' : 'Ⅱ'}</span> {isPaused ? 'Retomar animação' : 'Pausar animação'}
+        </button>
+      )}
+    </div>
+  );
+}
