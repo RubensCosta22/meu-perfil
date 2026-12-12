@@ -58,7 +58,7 @@
 .folio .inspection {min-height:27vw}
 .folio footer {padding:3vw var(--pad);color:inherit;font-size:clamp(16px,1.65vw,40px)}
 .folio footer h2 {margin-right:auto}
-.wordmark {display:block;font-size:15.1vw;letter-spacing:-.085em;line-height:1;margin:3vw 0 0 -.05em;color:var(--accent);white-space:nowrap}
+.wordmark {display:block;font-size:min(7vw,112px);letter-spacing:-.045em;line-height:1;margin:3vw 0 0 -.05em;color:var(--accent);white-space:nowrap}
 .folio :is(nav,.intro,.analysis,.source,.caption,footer div) a:hover {text-decoration:underline;text-underline-offset:.16em}
 @media(max-width:740px) {
   .folio nav {gap:16px;font-size:14px}
@@ -85,7 +85,7 @@
   .folio footer {padding-block:30px}
   .folio footer div {flex-wrap:wrap;gap:16px}
   .folio footer h2 {width:100%}
-  .wordmark {font-size:14.7vw;margin-top:24px}
+  .wordmark {font-size:10vw;margin-top:24px}
 }
 @media(prefers-reduced-motion:no-preference) {
   .ship {animation:approach 2.4s ease-out both}
