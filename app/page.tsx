@@ -1,15 +1,127 @@
 'use client';
-import {useEffect,useRef,useState} from 'react';
-import {gsap} from 'gsap';
-const projects=[
-{title:'Operational Performance Analytics',category:'Dashboards',stack:'Python · Flask · JavaScript',description:'Produtividade, descargas, tempos parados e tendências operacionais.',url:'https://github.com/RubensCosta22/Dashboard-de-Performance-operacional-'},
-{title:'RHC Training',category:'Aplicações',stack:'React · Supabase · PWA',description:'Registro de treinos, histórico e progressão de exercícios.',url:'https://github.com/RubensCosta22/RHC_Training'},
-{title:'RHC Training Analytics',category:'Engenharia de Dados',stack:'Python · Parquet · Power BI',description:'Pipeline Bronze, Silver e Gold com modelagem analítica.',url:'https://github.com/RubensCosta22/rhc-training-analytics'},
-{title:'H-NTrip',category:'Aplicações',stack:'Next.js · TypeScript · Cloudflare',description:'Planejamento colaborativo de viagens, roteiros e orçamento.',url:'https://h-ntrip.rubens19962.workers.dev/'},
-{title:'Inspecto',category:'Aplicações',stack:'TypeScript · Express · PostgreSQL',description:'Arquitetura de inspeções digitais e auditorias.',url:'https://github.com/RubensCosta22/Inspecto-web'}];
+
+import {useEffect, useRef, useState} from 'react';
+import {operationalDemoUrl, trainingReportUrl} from './cases';
+import {Story, Inspection} from './story';
+import './home.css';
+
+function Arrow() {
+  return <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
+    <polyline points="5,5 19,5 19,19" /><line x1="4" y1="20" x2="19" y2="5"/>
+  </svg>;
+}
+
+function Training() {
+  const [load, setLoad] = useState(35);
+  const samples = [20,25,24,30,28,32,load];
+  const points = samples.map((kg,i) => [5+i*51, 140-kg*2.6]);
+  const video = useRef<HTMLVideoElement>(null);
+  const [paused, setPaused] = useState(true);
+  useEffect(() => {
+    const preference = matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setPaused(preference.matches);
+    sync();
+    preference.addEventListener('change', sync);
+    return () => preference.removeEventListener('change', sync);
+  }, []);
+  useEffect(() => {
+    const film = video.current!;
+    if (paused) { film.pause(); return; }
+    const observer = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) film.play().catch(() => setPaused(true));
+      else film.pause();
+    });
+    observer.observe(film);
+    return () => observer.disconnect();
+  }, [paused]);
+
+  return <section className="feature gym" aria-label="Treino e análise de dados">
+    <video ref={video} poster="/cinema/treino.webp" src="/cinema/treino.webm"
+      muted loop playsInline preload="none" aria-hidden="true" />
+    <button className="play" onClick={() => setPaused(!paused)}>{paused ? 'Reproduzir vídeo' : 'Pausar vídeo'}</button>
+    <div className="caption">
+      <h2><a href="/projetos/rhc-training/">RHC<br/>Training <Arrow/></a></h2>
+      <p>Registre cargas e repetições. Acompanhe sua evolução.</p>
+    </div>
+    <div className="training-demo">
+      <div className="phone">
+        <strong>Supino</strong>
+        <label htmlFor="weight">Carga de exemplo</label>
+        <output htmlFor="weight">{load} kg</output>
+        <input type="range" id="weight" min="15" max="50" step="1" value={load}
+          aria-valuetext={load+' kg'} onChange={event => setLoad(Number(event.target.value))}/>
+        <span>3 séries × 10 repetições</span>
+      </div>
+      <div className="analysis">
+        <a href="/projetos/rhc-analytics/">Training Analytics <Arrow/></a>
+        <svg className="trend" viewBox="0 0 320 114" role="img" aria-label={'Cargas simuladas em sete sessões de supino, em kg: '+samples.join(', ')}>
+          <path d={'M'+points.map(point=>point.join(' ')).join(' L')} pathLength="1"/>
+          {points.map(([x,y])=><circle key={x} cx={x} cy={y} r="4"/>)}
+        </svg>
+        <output>Volume da sessão · {load*30} kg</output>
+        <a href={trainingReportUrl} target="_blank" rel="noreferrer">Ver relatório no <span className="keep">Power BI <Arrow/></span></a>
+      </div>
+    </div>
+  </section>;
+}
+
 export default function Home(){
-const root=useRef<HTMLDivElement>(null);const [filter,setFilter]=useState('Todos');const [period,setPeriod]=useState('24');const [command,setCommand]=useState('');const [history,setHistory]=useState<string[]>(['Digite help para começar.']);
-useEffect(()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const ctx=gsap.context(()=>{gsap.from('.intro',{y:22,opacity:0,stagger:.13,duration:.8,ease:'power3.out'});},root);return()=>ctx.revert()},[]);
-function run(e:React.FormEvent){e.preventDefault();const c=command.trim().toLowerCase();const responses:Record<string,string>={help:'help · about · skills · projects · clear',about:'Rubens Costa — dados, BI e automação.',skills:'Python, SQL, Power BI, ETL, React',projects:projects.map(p=>p.title).join(' | ')};setHistory(h=>c==='clear'?[]:[...h,'> '+c,responses[c]||'Comando desconhecido. Digite help.']);setCommand('')}
-const days=Number(period);const values=[12,14,13,16,15,14,17,15,13,16,14,17];
-return <div ref={root}><a className="skip" href="#main">Pular para conteúdo</a><header><a className="brand" href="#"><img src="/assets/img.jpg" width="32" height="32" alt=""/>rc<span>.dev</span></a><nav><a href="#sobre">Sobre</a><a href="#projetos">Projetos</a><a href="#lab">Lab</a><a href="#terminal">Terminal</a></nav></header><main id="main"><section className="hero"><div><p className="eyebrow intro">01 / DATA & INTELLIGENCE</p><h1 className="intro">Rubens Costa.<br/><em>Dados em ação.</em></h1><p className="lead intro">Transformando dados operacionais e financeiros em decisões. Engenharia de dados, BI e desenvolvimento de aplicações.</p><a className="button intro" href="#projetos">Explorar projetos ↗</a></div><div className="orb" aria-hidden="true">{Array.from({length:9},(_,i)=><i key={i} style={{transform:'rotate('+i*20+'deg)'}}/>)}<span>DATA<br/>FLOW</span></div></section><section id="sobre"><p className="eyebrow">02 / COMPETÊNCIAS</p><h2>Da origem ao insight.</h2><div className="grid">{['Python / ETL','SQL / Modelagem','Power BI / Analytics','React / Aplicações','Planejamento financeiro','Automação de processos'].map(t=><article key={t}><h3>{t}</h3></article>)}</div><p className="lead">9+ anos de experiência profissional em operações, análise e planejamento.</p></section><section id="projetos"><p className="eyebrow">03 / SELECTED WORK</p><h2>Projetos reais.</h2><div className="filters">{['Todos','Aplicações','Engenharia de Dados','Dashboards'].map(f=><button key={f} aria-pressed={filter===f} onClick={()=>setFilter(f)}>{f}</button>)}</div><div className="grid">{projects.filter(p=>filter==='Todos'||p.category===filter).map(p=><article key={p.title}><p className="eyebrow">{p.category}</p><h3>{p.title}</h3><p>{p.description}</p><small>{p.stack}</small><a href={p.url} target="_blank" rel="noreferrer">Explorar ↗</a></article>)}</div></section><section id="lab"><p className="eyebrow">04 / DATA LAB</p><h2>Performance operacional.</h2><article><label>Período demonstrativo <select value={period} onChange={e=>setPeriod(e.target.value)}><option value="7">7 dias</option><option value="24">24 dias</option></select></label><div className="grid metrics"><article><small>Descargas simuladas</small><h3>{days*420}</h3></article><article><small>Produtividade simulada</small><h3>14,8 vag/h</h3></article></div><div className="bars" role="img" aria-label="Gráfico ilustrativo de produtividade">{values.slice(0,days===7?7:12).map((v,i)=><div key={i} style={{height:v*5+'%'}} title={v+' vag/h'}/>)}</div><small>Dados sintéticos. Não representam operações reais.</small></article><h2>Pipeline ETL</h2><div className="pipeline">{['Supabase','Bronze','Silver','Gold','Parquet','Power BI'].map(t=><span key={t}>{t}</span>)}</div></section><section id="terminal"><p className="eyebrow">05 / TERMINAL</p><h2>Explore por comandos.</h2><article className="terminal"><div aria-live="polite">{history.map((h,i)=><p key={i}>{h}</p>)}</div><form onSubmit={run}><label htmlFor="cmd">rc@dev:~$</label><input id="cmd" value={command} onChange={e=>setCommand(e.target.value)} autoComplete="off"/><button>Executar</button></form></article></section></main><footer>RC.DEV · <a href="https://github.com/RubensCosta22">GitHub</a> · <a href="https://www.linkedin.com/in/rubens-hcosta">LinkedIn</a></footer></div>}
+  return <div className="folio" id="inicio">
+    <a className="jump" href="#projetos">Pular para projetos</a>
+    <main>
+      <section className="opening">
+        <img className="ship" fetchPriority="high" src="/cinema/scene0.webp" alt="Navio graneleiro atracado ao anoitecer"/>
+        <nav aria-label="Principal">
+          <a className="signature" href="#inicio" aria-label="Rubens Costa">RC<span>.</span></a>
+          <a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#contato">Contato <Arrow/></a>
+        </nav>
+        <div className="title"><h1>Rubens Costa</h1><p>Dados, tecnologia e operações.</p></div>
+        <a className="down" href="#sobre" aria-label="Conheça meu trabalho">↓</a>
+      </section>
+
+      <section id="sobre">
+        <h2><span aria-hidden="true">✳︎</span> Sobre mim</h2>
+        <p>Trabalho com operações, dados e planejamento. Crio ferramentas para descobrir onde o turno perdeu tempo e o que pode melhorar.</p>
+      </section>
+
+      <section id="projetos">
+        <div className="intro">
+          <h2><a href="/projetos/performance-operacional/">Performance<br/>operacional <Arrow/></a></h2>
+          <p>Antes, era preciso esperar o fechamento. Agora, cada registro de descarga ou parada atualiza o painel do turno.</p>
+        </div>
+        <img className="grain-banner" loading="lazy" src="/cinema/graos.webp" alt="Grãos caindo em um vagão"/>
+        <Story kind="operation"/>
+        <div className="results">
+          {['diária','mensal'].map((period,i)=><div key={period}><strong>{i ? 24 : 3} h <span>→</span> tempo real</strong>Consolidação {period}</div>)}
+        </div>
+        <div className="source"><p>Tempos de consolidação segundo a documentação do projeto. Dados da demonstração fictícios.</p>
+          <a href={operationalDemoUrl} target="_blank" rel="noreferrer">Testar dashboard <Arrow/></a>
+        </div>
+      </section>
+
+      <Training/>
+      <section className="analytics-story">
+        <h2><a href="/projetos/rhc-analytics/">RHC Training <span className="keep">Analytics <Arrow/></span></a></h2>
+        <Story kind="analytics"/>
+      </section>
+      <a className="feature trip" href="/projetos/h-ntrip/">
+        <div className="landscape">
+          <img loading="lazy" src="/cinema/scene1.webp" alt=""/>
+          <svg viewBox="0 0 1024 512" aria-hidden="true">
+            <path pathLength="1" d="M733 511 C805 437 856 375 795 316 S656 215 710 185 S674 138 574 113 S664 64 631 40"/>
+          </svg>
+        </div>
+        <div className="caption"><h2>H-NTrip</h2><p>Roteiro, orçamento e tarefas da viagem em um só lugar.</p></div><div className="travel-shot"><img loading="lazy" src="/showcase/h-ntrip.webp" alt="Minhas viagens no H-NTrip, com datas e orçamentos"/></div><b aria-hidden="true"><Arrow/></b>
+      </a>
+      <section className="feature inspection">
+        <img loading="lazy" src="/cinema/scene2.webp" alt=""/>
+        <div className="caption"><h2><a href="/projetos/inspecto/">Inspecto <Arrow/></a></h2><p>Da inspeção em campo ao registro de evidências.</p></div>
+        <Inspection/>
+      </section>
+    </main>
+    <footer id="contato">
+      <div><h2>Vamos conversar?</h2><a href="https://www.linkedin.com/in/rubens-hcosta/">LinkedIn <Arrow/></a><a href="https://github.com/RubensCosta22">GitHub <Arrow/></a></div>
+      <a className="wordmark" href="#inicio" aria-label="Rubens Costa, voltar ao início">Rubens Costa</a>
+    </footer>
+  </div>;
+}

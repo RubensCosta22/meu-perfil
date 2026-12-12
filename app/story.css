@@ -1,0 +1,33 @@
+.walk {color:#121212;background:#fff;font-family:Arial,sans-serif;text-align:left;letter-spacing:-.02em}
+.walk-controls {display:flex;gap:clamp(10px,2vw,36px);border-bottom:1px solid #ccc;flex-wrap:wrap}
+.walk-controls button {background:transparent;color:#555;border:none;border-radius:0;padding:12px 0;font-size:clamp(14px,1.3vw,22px);border-bottom:3px solid transparent;min-height:44px}
+.walk-controls button[aria-pressed=true],.walk-controls button:hover {border-color:#f04b13;color:#111}
+.walk-controls .walk-pause {margin-left:auto}
+.walk-stage {display:grid;grid-template-columns: minmax(0, 2fr) minmax(0,3fr);gap:4%;align-items:center;padding-block:2vw}
+.walk-copy span {font:bold 14px monospace;color:#9e3108}
+.walk-copy h3 {font-size:clamp(28px,3vw,64px);margin:14px 0;line-height:1;letter-spacing:-.055em}
+.walk .walk-copy p {font-size:clamp(16px,1.35vw,26px);font-weight:400;line-height:1.4;max-width:39ch;margin:0;color:#333}
+.walk-screen {aspect-ratio:1.8;display:grid;place-items:center;overflow:hidden;background:#11191f;color:white;position:relative}
+.walk-screen img {width:100%;height:100%;object-fit:contain;position:absolute}
+.sample-data {width:84%;font-size:clamp(14px,1.55vw,30px)}
+.walk .sample-data p,.inspection-demo p:first-child {font-size:.8em;color:#ff976c;margin:0 0 .85em}
+.sample-data div {display:flex;justify-content:space-between;align-items:center;padding:.55em 0;border-top:1px solid #ffffff40;font-weight:400}
+.sample-data strong {font-size:1.3em}
+.inspection-demo {background:#12181d;color:white;padding:clamp(18px,2vw,42px);font-size:clamp(16px,1.25vw,28px);max-width:34em;letter-spacing:-.02em}
+.inspection-demo h3 {font-size:1.5em;margin:.5em 0}
+.inspection-demo p {line-height:1.35;font-weight:400}
+.inspection-demo strong {display:block;margin:1em 0}
+.inspection-demo button {background:white;color:#111;border:none;border-radius:0;font-size:15px;min-height:44px}
+@media(prefers-reduced-motion:no-preference){
+  .walk-copy,.walk-screen {animation:step-in .24s ease-out}
+  .sample-data div {animation:step-in .28s ease-out backwards}
+  .sample-data div:nth-child(3){animation-delay:.09s}
+  .sample-data div:nth-child(4){animation-delay:.18s}
+  @keyframes step-in {from{opacity:.2;transform:translateY(6px)}to{opacity:1;transform:none}}
+}
+@media(max-width:740px){
+  .walk-stage {grid-template-columns:1fr;gap:12px;padding:22px 0;grid-template-rows:minmax(190px,auto) auto;align-items:start}
+  .walk-controls {gap:0 14px}
+  .walk-controls button {font-size:13px}
+  .walk-screen {min-height:165px}
+}

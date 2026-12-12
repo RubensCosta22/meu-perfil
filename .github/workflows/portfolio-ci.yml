@@ -2,7 +2,7 @@ name: Portfolio CI
 on:
   pull_request:
   push:
-    branches: ['feature/nextjs-motionsites']
+    branches: ['Rcosta22', 'feature/project-case-studies']
 permissions:
   contents: read
 jobs:
@@ -17,3 +17,5 @@ jobs:
       - run: npm run build
       - run: npm run typecheck
       - run: test -f out/index.html && test -f out/assets/img.jpg
+
+      - run: for slug in performance-operacional rhc-training rhc-analytics h-ntrip inspecto; do test -f "out/projetos/$slug/index.html" || exit 1; done
