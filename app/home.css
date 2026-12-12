@@ -312,3 +312,26 @@ html:has(.capture-dialog[open]) { overflow: hidden; }
   .case-chapter .work-feature[data-project], .chapter-story { grid-template-columns: minmax(0,1fr); }
 }
 .journey-steps { margin-top: 22px; } .journey-steps details { border-top: 1px solid #728477; padding: 6px 0; } .journey-steps summary { cursor: pointer; padding: 12px 0; } .journey-steps details p { margin: 0 0 12px; }
+
+.story-track { --story-top: 64px; height: 370svh; }
+.story-stage { position: sticky; top: var(--story-top); height: calc(100svh - var(--story-top)); display: flex; flex-direction: column; padding: clamp(12px,2vw,30px) 0; gap: 12px; }
+.story-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.story-heading h3 { margin: 0; font-size: clamp(21px,3vw,50px); letter-spacing: -.05em; }
+.story-heading a,.story-caption a { text-decoration: underline; font-size: 14px; }
+.story-progress { display: flex; gap: 4px; }
+.story-progress i { height: 3px; flex: 1; background: #39483e; }
+.story-progress .lit { background: #d5fa8d; }
+.story-frame { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0,1fr) minmax(0,2fr); align-items: center; gap: 3vw; animation: story-enter .42s ease-out both; }
+.story-frame img,.story-frame iframe { width: 100%; height: 100%; min-height: 0; object-fit: contain; border: 0; }
+.story-frame iframe { background: white; }
+.story-caption { max-height: 100%; overflow: auto; }
+.story-caption h4 { font-size: clamp(25px,3.1vw,56px); line-height: 1.04; letter-spacing: -.045em; margin: .35em 0; }
+.story-caption p { line-height: 1.45; }
+.story-caption summary { cursor: pointer; padding: .45em 0; }
+.story-caption button { background: #d5fa8d; border: 0; }
+@keyframes story-enter { from { opacity: .4; transform: translateY(12px); } }
+@media(max-width:740px) {
+  .story-frame { grid-template-columns: 1fr; grid-template-rows: auto minmax(0,1fr); gap: 8px; }
+  .story-caption { max-height: 39svh; }
+  .story-heading a { flex-shrink: 0; }
+}

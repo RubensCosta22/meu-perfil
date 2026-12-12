@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import DataField from './data-field';
-import ProjectPreview, { projects } from './project-preview';
+import { projects } from './project-preview';
 import { cases } from './cases';
 import SolutionFlows from './solution-flows';
 import './home.css';
@@ -39,6 +39,56 @@ const commands: Record<string, string> = {
   projects: projects.map(project => project.title).join(' · '),
 };
 
+function ProjectStory({ project }: { project: typeof projects[number] }) {
+  const track = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+  const [scene, setScene] = useState(0);
+  const [interactive, setInteractive] = useState(false);
+  const study = cases.find(item => item.slug === project.slug)!;
+  const panel = ['performance-operacional', 'rhc-analytics'].includes(project.slug);
+  const capture = project.captures[scene === 1 && project.captures.length > 1 ? 1 : 0];
+  const labels = ['O problema', 'O fluxo', 'A decisão', panel ? 'Painel ao vivo' : 'Percurso no aplicativo'];
+
+  useEffect(() => {
+    const element = track.current!;
+    const screen = stage.current!;
+    const header = document.querySelector('.home-header')!;
+    function resize() {
+      element.style.setProperty('--story-top', header.getBoundingClientRect().height + 'px');
+    }
+    resize();
+    const observer = new ResizeObserver(() => { resize(); ScrollTrigger.refresh(); });
+    observer.observe(header);
+    gsap.registerPlugin(ScrollTrigger);
+    const trigger = ScrollTrigger.create({
+      trigger: element,
+      start: () => 'top ' + header.getBoundingClientRect().height + 'px',
+      end: () => '+=' + (element.offsetHeight - screen.offsetHeight),
+      onUpdate: self => setScene(Math.min(3, Math.floor(self.progress * 4))),
+    });
+    return () => { observer.disconnect(); trigger.kill(); };
+  }, []);
+  useEffect(() => { setInteractive(false); }, [scene]);
+
+  return <div ref={track} className="story-track">
+    <div ref={stage} className="story-stage" data-scene={scene}>
+      <div className="story-heading"><h3>{project.title}</h3><a href={'/projetos/' + project.slug + '/'}>Estudo de caso ↗</a></div>
+      <div className="story-progress" aria-hidden="true">{labels.map((label, i) => <i key={label} className={i <= scene ? 'lit' : ''} />)}</div>
+      <div key={scene} className={'story-frame frame-' + scene}>
+        <div className="story-caption"><p className="home-kicker">{labels[scene]}</p>
+          {scene === 0 && <><h4>{study.headline}</h4><p>{study.problem}</p></>}
+          {scene === 1 && <><h4>{study.flow[0]}</h4><p>{study.solution}</p><p>{study.flow.join(' → ')}</p></>}
+          {scene === 2 && <><h4>Como foi construído</h4><p>{study.decision}</p><small>{study.stack}</small></>}
+          {scene === 3 && (panel ? <><button aria-pressed={interactive} onClick={() => setInteractive(!interactive)}>{interactive ? 'Voltar à rolagem' : 'Interagir com o painel'}</button> <a href={study.demo} target="_blank" rel="noreferrer">Abrir em outra aba ↗</a></> :
+            <div>{study.flow.map(step => <details key={step}><summary>{step}</summary>{journeys[study.slug]?.[step]}</details>)}</div>)}
+        </div>
+        {scene === 3 && panel ? <iframe title={study.title} src={study.demo} tabIndex={interactive ? 0 : -1} style={{pointerEvents: interactive ? 'auto' : 'none'}} /> :
+          <img src={'/showcase/' + capture.file + '.webp'} alt={capture.alt} loading="lazy" width={capture.width} height={capture.height} />}
+      </div>
+    </div>
+  </div>;
+}
+
 export default function Home() {
   const root = useRef<HTMLDivElement>(null);
   const [filter, setFilter] = useState(filters[0]);
@@ -72,28 +122,6 @@ export default function Home() {
     });
     return () => motion.revert();
   }, []);
-
-  useEffect(() => {
-    const motion = gsap.matchMedia(root);
-    motion.add('(prefers-reduced-motion: no-preference)', () => {
-      const select = gsap.utils.selector(root);
-      for (const project of select('.case-chapter')) {
-        const timeline = gsap.timeline({
-          scrollTrigger: { trigger: project, start: 'top 96%', end: 'top 56%', scrub: true },
-        });
-        timeline.fromTo(project.querySelector('.work-copy'), { y: 12 }, { y: 0, ease: 'none' }, 0);
-        timeline.fromTo(project.querySelector('.work-figure'), { y: 18 }, { y: 0, ease: 'none' }, 0);
-        for (const beat of project.querySelectorAll('.chapter-beat')) {
-          gsap.fromTo(beat, { y: 28, opacity: 0.55 }, {
-            y: 0, opacity: 1, ease: 'none',
-            scrollTrigger: { trigger: beat, start: 'top 98%', end: 'top 70%', scrub: true },
-          });
-        }
-      }
-      ScrollTrigger.refresh();
-    });
-    return () => motion.revert();
-  }, [filter]);
 
   function run(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -145,32 +173,7 @@ export default function Home() {
           </div>
           <p className="home-sr" role="status">{visibleProjects.length} {visibleProjects.length === 1 ? 'projeto exibido' : 'projetos exibidos'}</p>
           <div className="chapter-list">
-            {visibleProjects.map(project => {
-              const study = cases.find(item => item.slug === project.slug)!;
-              const publicPanel = ['performance-operacional', 'rhc-analytics'].includes(study.slug);
-              return (
-                <div className="case-chapter" key={study.slug}>
-                  <ProjectPreview project={project} />
-                  <div className="chapter-beat chapter-story">
-                    <div><p className="home-kicker">O problema</p><h3>{study.headline}</h3><p>{study.problem}</p></div>
-                    <div><p className="home-kicker">A decisão</p><p>{study.decision}</p><p>{study.solution}</p></div>
-                  </div>
-                  <div className="chapter-beat chapter-end">
-                    <h4>{publicPanel ? 'Explore o painel' : 'Percurso no aplicativo'}</h4>
-                    {publicPanel ? <ol>{study.flow.map(step => <li key={step}>{step}</li>)}</ol> :
-                      <div className="journey-steps">{study.flow.map((step, index) => (
-                        <details key={step} open={index === 0}>
-                          <summary>{step}</summary><p>{journeys[study.slug]?.[step]}</p>
-                        </details>
-                      ))}</div>}
-                    {publicPanel ? <>
-                      <a href={study.demo} target="_blank" rel="noreferrer">Abrir painel em outra aba ↗</a>
-                      <iframe title={study.title + ' — painel público'} loading="lazy" src={study.demo} referrerPolicy="no-referrer" />
-                    </> : <p>{study.application}</p>}
-                  </div>
-                </div>
-              );
-            })}
+            {visibleProjects.map(project => <ProjectStory key={project.slug} project={project} />)}
           </div>
         </section>
 
