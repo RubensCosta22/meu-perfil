@@ -113,6 +113,7 @@ function createField(gl: WebGLRenderingContext) {
 
 export default function DataField() {
   const ref = useRef<HTMLCanvasElement>(null);
+  const network = useRef<SVGSVGElement>(null);
   const paused = useRef(false);
   const [ready, setReady] = useState(false);
   const [isPaused, setPaused] = useState(false);
@@ -178,10 +179,23 @@ export default function DataField() {
       const rect = canvas.getBoundingClientRect();
       targetX = (event.clientX - rect.left) / rect.width * 2 - 1;
       targetY = 1 - (event.clientY - rect.top) / rect.height * 2;
+      const overlay = network.current;
+      if (!overlay) return;
+      const px = event.clientX - rect.left;
+      const py = event.clientY - rect.top;
+      for (const line of overlay.querySelectorAll('line')) {
+        const nx = line.x1.baseVal.value;
+        const ny = line.y1.baseVal.value;
+        const strength = Math.max(0, 1 - Math.hypot(px - nx, py - ny) / 155);
+        line.setAttribute('x2', String(px));
+        line.setAttribute('y2', String(py));
+        line.style.opacity = String(strength);
+      }
     }
 
     function leave() {
       targetX = targetY = -4;
+      network.current?.querySelectorAll('line').forEach(line => { line.style.opacity = '0'; });
     }
 
     function onMotionChange() {
@@ -247,6 +261,13 @@ export default function DataField() {
     <div className="hero-scene">
       <div className="scene-grid" aria-hidden="true"><i /><i /><i /><i /></div>
       <canvas ref={ref} aria-hidden="true" data-ready={ready} />
+      <svg ref={network} className="hero-network" aria-hidden="true" style={{ display: ready && !isPaused && !reducedMotion ? 'block' : 'none' }}>
+        {Array.from({ length: 64 }, (_, i) => {
+          const cx = ((i * 0.618034 % 1) * 96 + 2) + '%';
+          const cy = ((i * 0.754878 % 1) * 94 + 3) + '%';
+          return <g key={i}><circle cx={cx} cy={cy} r="1.4" /><line x1={cx} y1={cy} style={{ opacity: 0 }} /></g>;
+        })}
+      </svg>
       {ready && !reducedMotion && (
         <button type="button" className="motion-toggle" onClick={toggleMotion}>
           <span aria-hidden="true">{isPaused ? '▷' : 'Ⅱ'}</span> {isPaused ? 'Retomar animação' : 'Pausar animação'}

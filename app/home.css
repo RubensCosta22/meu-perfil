@@ -294,3 +294,4 @@ html:has(.capture-dialog[open]) { overflow: hidden; }
   .home-hero h1 { font-size: 43px; }
   .hero-footer { letter-spacing: 0; }
 }
+.hero-network { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; fill: #9bbd97; stroke: #d7f889; stroke-width: 1; } @media (hover: none) { .hero-network { visibility: hidden; } }
