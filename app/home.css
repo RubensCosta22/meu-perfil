@@ -14,7 +14,7 @@
 .folio .jump {position:absolute;left:1rem;top:-100px;background:white;padding:14px;z-index:6}
 .folio .jump:focus {top:0}
 .folio :is(.opening,.feature) {position:relative;isolation:isolate;overflow:hidden;color:white;background:#10191b}
-.folio .opening {display:flex;align-items:end;min-height:92svh;padding:var(--pad) var(--pad) 5vw}
+.folio .opening {display:flex;align-items:flex-end;min-height:92svh;padding:var(--pad) var(--pad) 5vw}
 .folio :is(.ship,.feature>img,video,.landscape img,.landscape svg) {
   width:100%;height:100%;position:absolute;inset:0;object-fit:cover;z-index:-2;
 }
@@ -43,7 +43,7 @@
 .source {padding-top:18px;border-top:1px solid #ccc;font-size:clamp(15px,1.2vw,28px)}
 .source p {font-weight:400;letter-spacing:-.015em;color:#525252;max-width:65ch}
 .source a {white-space:nowrap}
-.folio .feature {display:flex;align-items:end;padding:var(--pad);min-height:34vw}
+.folio .feature {display:flex;align-items:flex-end;padding:var(--pad);min-height:34vw}
 .folio .gym {min-height:45vw;justify-content:space-between;background:black}
 .feature::before {background:linear-gradient(90deg,#0009,transparent 65%),linear-gradient(transparent 48%,#0007)}
 .folio .caption p {font-size:clamp(17px,1.9vw,40px);margin-top:.55em;max-width:34ch;line-height:1.15;letter-spacing:-.04em}
@@ -72,9 +72,9 @@
   .folio .intro {margin-bottom:24px}
   .folio .results {margin:24px 0;gap:24px;grid-template-columns:1fr}
   .results strong {font-size:9vw;margin:0}
-  .folio .source {align-items:start;flex-direction:column;gap:16px;margin-bottom:24px}
+  .folio .source {align-items:flex-start;flex-direction:column;gap:16px;margin-bottom:24px}
   .folio .feature {min-height:80vw;padding-bottom:32px}
-  .folio .gym {min-height:135vw;flex-direction:column;align-items:start;justify-content:end;gap:28px}
+  .folio .gym {min-height:135vw;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:28px}
   .folio .gym video {object-position:48% center}
   .gym::before {background:linear-gradient(transparent,#000c 65%)}
   .analysis {font-size:20px;width:60vw;margin:0;gap:8px}
@@ -88,14 +88,14 @@
   .wordmark {font-size:14.7vw;margin-top:24px}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .ship {animation:approach 14s ease-out both}
-  .feature b,.inspection img {transition:transform .7s}
+  .ship {animation:approach 2.4s ease-out both}
+  .feature b,.inspection img {transition:transform .28s}
   .feature:hover b {transform:translate(4px,-4px)}
   .inspection:hover img {transform:scale(1.045)}
   @keyframes approach {from{transform:scale(1.09)}to{transform:scale(1)}}
   @supports (animation-timeline:view()) {
-    .folio path,.pair img:last-child,.results strong {animation:unfold linear both;animation-timeline:view();animation-range:entry 0% cover 38%}
-    .folio path {stroke-dasharray:1;animation-name:trace;animation-range:entry 0% cover 70%}
+    .folio path {animation:trace linear both;animation-timeline:view()}
+    .folio path {stroke-dasharray:1;animation-name:trace;animation-range:entry 0% cover 30%}
     @keyframes trace {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
     @keyframes unfold {from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
   }
@@ -128,3 +128,23 @@
   .folio .gym video {object-position:50% top;height:75%;mask-image:linear-gradient(black 55%,transparent)}
   .folio #sobre h2 span {font-family:Arial,sans-serif}
 }
+.folio .grain-banner {width:100%;height:clamp(150px,22vw,420px);object-fit:cover;display:block;margin-bottom:24px}
+.folio .analytics-story {padding:5vw var(--pad) 2vw}
+.folio .analytics-story h2 {font-size:clamp(35px,5vw,105px);margin-bottom:24px}
+.folio .inspection,.folio .trip {justify-content:space-between;gap:3vw}
+.folio .trip b {margin:0}
+.folio .travel-shot {width:43%;align-self:center;box-shadow:0 16px 38px #0005;transition:transform .24s}
+.travel-shot img {display:block;width:100%}
+.folio .inspection-demo {width:41%;background:#0c1015ed;align-self:center}
+@media(prefers-reduced-motion:no-preference) {
+  .trip:hover .travel-shot {transform:translateY(-6px)}
+}
+@media(max-width:740px){
+  .folio .analytics-story {padding-block:44px 24px}
+  .folio .inspection,.folio .trip {flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:24px;padding-top:120px}
+  .folio .travel-shot,.folio .inspection-demo {width:100%}
+  .folio .trip b {position:absolute;top:20px;right:20px}
+  .folio .landscape {width:205vw;min-height:100%}
+  .folio .trip::before,.folio .inspection::before {background:linear-gradient(#0002,#000b)}
+}
+.folio .keep {white-space:nowrap;color:inherit}

@@ -2,6 +2,7 @@
 
 import {useEffect, useRef, useState} from 'react';
 import {operationalDemoUrl, trainingReportUrl} from './cases';
+import {Story, Inspection} from './story';
 import './home.css';
 
 function Arrow() {
@@ -58,7 +59,7 @@ function Training() {
           {points.map(([x,y])=><circle key={x} cx={x} cy={y} r="4"/>)}
         </svg>
         <output>Volume da sessão · {load*30} kg</output>
-        <a href={trainingReportUrl} target="_blank" rel="noreferrer">Ver relatório no Power BI <Arrow/></a>
+        <a href={trainingReportUrl} target="_blank" rel="noreferrer">Ver relatório no <span className="keep">Power BI <Arrow/></span></a>
       </div>
     </div>
   </section>;
@@ -88,10 +89,8 @@ export default function Home(){
           <h2><a href="/projetos/performance-operacional/">Performance<br/>operacional <Arrow/></a></h2>
           <p>Antes, era preciso esperar o fechamento. Agora, cada registro de descarga ou parada atualiza o painel do turno.</p>
         </div>
-        <a className="pair" href="/projetos/performance-operacional/" aria-label="Abrir estudo de caso de performance operacional">
-          <img loading="lazy" src="/cinema/graos.webp" alt="Grãos caindo em um vagão"/>
-          <img loading="lazy" src="/showcase/operacional-dashboard.webp" alt="Painel de produtividade, descargas e paradas com dados fictícios"/>
-        </a>
+        <img className="grain-banner" loading="lazy" src="/cinema/graos.webp" alt="Grãos caindo em um vagão"/>
+        <Story kind="operation"/>
         <div className="results">
           {['diária','mensal'].map((period,i)=><div key={period}><strong>{i ? 24 : 3} h <span>→</span> tempo real</strong>Consolidação {period}</div>)}
         </div>
@@ -101,6 +100,10 @@ export default function Home(){
       </section>
 
       <Training/>
+      <section className="analytics-story">
+        <h2><a href="/projetos/rhc-analytics/">RHC Training <span className="keep">Analytics <Arrow/></span></a></h2>
+        <Story kind="analytics"/>
+      </section>
       <a className="feature trip" href="/projetos/h-ntrip/">
         <div className="landscape">
           <img loading="lazy" src="/cinema/scene1.webp" alt=""/>
@@ -108,12 +111,13 @@ export default function Home(){
             <path pathLength="1" d="M733 511 C805 437 856 375 795 316 S656 215 710 185 S674 138 574 113 S664 64 631 40"/>
           </svg>
         </div>
-        <div className="caption"><h2>H-NTrip</h2><p>Roteiro, orçamento e tarefas da viagem em um só lugar.</p></div><b aria-hidden="true"><Arrow/></b>
+        <div className="caption"><h2>H-NTrip</h2><p>Roteiro, orçamento e tarefas da viagem em um só lugar.</p></div><div className="travel-shot"><img loading="lazy" src="/showcase/h-ntrip.webp" alt="Minhas viagens no H-NTrip, com datas e orçamentos"/></div><b aria-hidden="true"><Arrow/></b>
       </a>
-      <a className="feature inspection" href="/projetos/inspecto/">
+      <section className="feature inspection">
         <img loading="lazy" src="/cinema/scene2.webp" alt=""/>
-        <div className="caption"><h2>Inspecto</h2><p>Da inspeção em campo ao registro de evidências.</p></div><b aria-hidden="true"><Arrow/></b>
-      </a>
+        <div className="caption"><h2><a href="/projetos/inspecto/">Inspecto <Arrow/></a></h2><p>Da inspeção em campo ao registro de evidências.</p></div>
+        <Inspection/>
+      </section>
     </main>
     <footer id="contato">
       <div><h2>Vamos conversar?</h2><a href="https://www.linkedin.com/in/rubens-hcosta/">LinkedIn <Arrow/></a><a href="https://github.com/RubensCosta22">GitHub <Arrow/></a></div>
