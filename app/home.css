@@ -29,7 +29,7 @@
 .folio .down,.feature b {margin-left:auto;font-size:6vw;line-height:1;font-weight:400}
 .folio #sobre,.folio .intro,.folio .results,.folio .pair {display:grid;grid-template-columns:1fr 1fr;gap:2vw}
 .folio #sobre {padding:7vw var(--pad) 10vw;grid-template-columns:2fr 3fr}
-.folio #sobre h2,.folio footer h2 {font-size:clamp(20px,2vw,48px);letter-spacing:-.055em}
+.folio #sobre h2 {font-size:clamp(20px,2vw,48px);letter-spacing:-.055em}
 .folio #sobre p {font-size:clamp(27px,3.35vw,76px);line-height:1.04;letter-spacing:-.055em}
 .folio #projetos {padding:2vw var(--pad) 6vw}
 .folio .intro {align-items:end;margin-bottom:3vw}
@@ -39,7 +39,7 @@
 .pair img+img {object-position:top}
 .results {margin:2.4vw 0;font-size:clamp(16px,1.4vw,36px)}
 .results strong {display:block;font-size:4.6vw;letter-spacing:-.075em;margin-bottom:.35em}
-.source,.folio footer div {display:flex;justify-content:space-between;gap:2vw;align-items:center}
+.source {display:flex;justify-content:space-between;gap:2vw;align-items:center}
 .source {padding-top:18px;border-top:1px solid #ccc;font-size:clamp(15px,1.2vw,28px)}
 .source p {font-weight:400;letter-spacing:-.015em;color:#525252;max-width:65ch}
 .source a {white-space:nowrap}
@@ -56,10 +56,8 @@
 .folio .landscape svg {z-index:-1;filter:drop-shadow(0 1px 3px #000)}
 .landscape path {stroke-width:4}
 .folio .inspection {min-height:27vw}
-.folio footer {padding:3vw var(--pad);color:inherit;font-size:clamp(16px,1.65vw,40px)}
-.folio footer h2 {margin-right:auto}
-.wordmark {display:block;font-size:min(7vw,112px);letter-spacing:-.045em;line-height:1;margin:3vw 0 0 -.05em;color:var(--accent);white-space:nowrap}
-.folio :is(nav,.intro,.analysis,.source,.caption,footer div) a:hover {text-decoration:underline;text-underline-offset:.16em}
+.folio footer {display:flex;justify-content:flex-end;align-items:center;gap:clamp(24px,3vw,60px);padding:clamp(24px,3vw,60px) var(--pad);color:inherit;font-size:clamp(16px,1.65vw,40px)}
+.folio :is(nav,.intro,.analysis,.source,.caption,footer) a:hover {text-decoration:underline;text-underline-offset:.16em}
 @media(max-width:740px) {
   .folio nav {gap:16px;font-size:14px}
   .folio .opening {min-height:83svh;padding-bottom:10vw}
@@ -83,9 +81,6 @@
   .folio .inspection {min-height:65vw}
   .feature b {font-size:10vw}
   .folio footer {padding-block:30px}
-  .folio footer div {flex-wrap:wrap;gap:16px}
-  .folio footer h2 {width:100%}
-  .wordmark {font-size:10vw;margin-top:24px}
 }
 @media(prefers-reduced-motion:no-preference) {
   .ship {animation:approach 2.4s ease-out both}

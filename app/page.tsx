@@ -3,13 +3,8 @@
 import {useEffect, useRef, useState} from 'react';
 import {operationalDemoUrl, trainingReportUrl} from './cases';
 import {Story, Inspection} from './story';
+import {Arrow, Contacts} from './contacts';
 import './home.css';
-
-function Arrow() {
-  return <svg className="arrow" viewBox="0 0 24 24" aria-hidden="true">
-    <polyline points="5,5 19,5 19,19" /><line x1="4" y1="20" x2="19" y2="5"/>
-  </svg>;
-}
 
 function Training() {
   const [load, setLoad] = useState(35);
@@ -80,7 +75,7 @@ export default function Home(){
       </section>
 
       <section id="sobre">
-        <h2><span aria-hidden="true">✳︎</span> Sobre mim</h2>
+        <h2><span aria-hidden="true">✱</span> Sobre mim</h2>
         <p>Trabalho com operações, dados e planejamento. Crio ferramentas para descobrir onde o turno perdeu tempo e o que pode melhorar.</p>
       </section>
 
@@ -119,9 +114,6 @@ export default function Home(){
         <Inspection/>
       </section>
     </main>
-    <footer id="contato">
-      <div><h2>Vamos conversar?</h2><a href="https://www.linkedin.com/in/rubens-hcosta/">LinkedIn <Arrow/></a><a href="https://github.com/RubensCosta22">GitHub <Arrow/></a></div>
-      <a className="wordmark" href="#inicio" aria-label="Rubens Costa, voltar ao início">Rubens Costa</a>
-    </footer>
+    <Contacts/>
   </div>;
 }
