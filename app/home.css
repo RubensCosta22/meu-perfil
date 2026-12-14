@@ -13,20 +13,17 @@
 .folio a:focus-visible,.folio button:focus-visible {outline:3px solid #f75b24;outline-offset:-3px}
 .folio .jump {position:absolute;left:1rem;top:-100px;background:white;padding:14px;z-index:6}
 .folio .jump:focus {top:0}
-.folio :is(.opening,.feature) {position:relative;isolation:isolate;overflow:hidden;color:white;background:#10191b}
-.folio .opening {display:flex;align-items:flex-end;min-height:92svh;padding:var(--pad) var(--pad) 5vw}
-.folio :is(.ship,.feature>img,video,.landscape img,.landscape svg) {
+.folio .feature {position:relative;isolation:isolate;overflow:hidden;color:white;background:#10191b}
+.folio :is(.feature>img,video,.landscape img,.landscape svg) {
   width:100%;height:100%;position:absolute;inset:0;object-fit:cover;z-index:-2;
 }
-.opening::before,.feature::before {
+.feature::before {
   content:"";position:absolute;inset:0;z-index:-1;
   background:linear-gradient(#0009,transparent 27%,transparent 44%,#000b);
 }
 .folio nav {display:flex;position:absolute;inset:0 var(--pad) auto;align-items:center;gap:3vw;padding:24px 0;font-size:clamp(15px,1.35vw,26px)}
 .signature {font-size:clamp(32px,3.2vw,80px);margin-right:auto;line-height:1;letter-spacing:-.09em}
-.folio h1 {font-size:11.5vw;line-height:1;letter-spacing:-.079em;margin-left:-.055em}
-.folio .title p {font-size:3.3vw;letter-spacing:-.052em}
-.folio .down,.feature b {margin-left:auto;font-size:6vw;line-height:1;font-weight:400}
+.feature b {margin-left:auto;font-size:6vw;line-height:1;font-weight:400}
 .folio #sobre,.folio .intro,.folio .results,.folio .pair {display:grid;grid-template-columns:1fr 1fr;gap:2vw}
 .folio #sobre {padding:7vw var(--pad) 10vw;grid-template-columns:2fr 3fr}
 .folio #sobre h2 {font-size:clamp(20px,2vw,48px);letter-spacing:-.055em}
@@ -60,11 +57,6 @@
 .folio :is(nav,.intro,.analysis,.source,.caption,footer) a:hover {text-decoration:underline;text-underline-offset:.16em}
 @media(max-width:740px) {
   .folio nav {gap:16px;font-size:14px}
-  .folio .opening {min-height:83svh;padding-bottom:10vw}
-  .folio .ship {object-position:57% center}
-  .folio h1 {font-size:13vw}
-  .folio .title p {font-size:5vw}
-  .folio .down {position:absolute;right:5vw;bottom:10vw;font-size:9vw}
   .folio #sobre,.folio .intro,.folio .pair {grid-template-columns:1fr;gap:24px}
   .folio #sobre {padding-block:56px 76px}
   .folio .intro {margin-bottom:24px}
@@ -83,11 +75,9 @@
   .folio footer {padding-block:30px}
 }
 @media(prefers-reduced-motion:no-preference) {
-  .ship {animation:approach 2.4s ease-out both}
   .feature b,.inspection img {transition:transform .28s}
   .feature:hover b {transform:translate(4px,-4px)}
   .inspection:hover img {transform:scale(1.045)}
-  @keyframes approach {from{transform:scale(1.09)}to{transform:scale(1)}}
   @supports (animation-timeline:view()) {
     .folio path {animation:trace linear both;animation-timeline:view()}
     .folio path {stroke-dasharray:1;animation-name:trace;animation-range:entry 0% cover 30%}

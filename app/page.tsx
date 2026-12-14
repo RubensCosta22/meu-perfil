@@ -4,6 +4,7 @@ import {useEffect, useRef, useState} from 'react';
 import {operationalDemoUrl, trainingReportUrl} from './cases';
 import {Story, Inspection} from './story';
 import {Arrow, Contacts} from './contacts';
+import {DashboardOpening} from './dashboard-opening';
 import './home.css';
 
 function Training() {
@@ -64,15 +65,7 @@ export default function Home(){
   return <div className="folio" id="inicio">
     <a className="jump" href="#projetos">Pular para projetos</a>
     <main>
-      <section className="opening">
-        <img className="ship" fetchPriority="high" src="/cinema/scene0.webp" alt="Navio graneleiro atracado ao anoitecer"/>
-        <nav aria-label="Principal">
-          <a className="signature" href="#inicio" aria-label="Rubens Costa">RC<span>.</span></a>
-          <a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#contato">Contato <Arrow/></a>
-        </nav>
-        <div className="title"><h1>Rubens Costa</h1><p>Dados, tecnologia e operações.</p></div>
-        <a className="down" href="#sobre" aria-label="Conheça meu trabalho">↓</a>
-      </section>
+      <DashboardOpening/>
 
       <section id="sobre">
         <h2><span aria-hidden="true">✱</span> Sobre mim</h2>
