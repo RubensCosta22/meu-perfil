@@ -23,13 +23,14 @@ body{font:400 17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antial
 .logo{font:800 32px/1 var(--disp);letter-spacing:.02em;padding:6px 0}.logo i{color:var(--acc);font-style:normal}
 .bar nav{display:flex;gap:2px}.bar nav a{padding:13px 15px;border-radius:99px;font-size:14px;font-weight:500;color:var(--mut);transition:.25s}.bar nav a:hover{color:var(--ink);background:#ffffff14}
 .run{position:relative;height:560vh;height:560svh}
-.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;perspective:1800px;--bs:1.05;--by:0%;--sh:.55;--ho:1;--hy:0px;--hs:1;--px:0;--py:0;--ps:1;--rx:0deg;--ox:50%;--oy:50%;--tx:0%;--ty:0%;--zs:1;--s2:0;--hl:0;--co:0;--hint:1}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;--bs:1.05;--by:0%;--sh:.55;--ho:1;--hy:0px;--hs:1;--px:0;--py:0;--ps:1;--rx:0deg;--ox:50%;--oy:50%;--tx:0%;--ty:0%;--zs:1;--s2:0;--hl:0;--co:0;--hint:1}
 .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform:translate3d(0,var(--by),0) scale(var(--bs));will-change:transform}
 .shade{position:absolute;inset:0;opacity:var(--sh);background:linear-gradient(90deg,#05080cf0,#05080c66 62%,#05080c99),linear-gradient(0deg,#05080c,#05080c00 45%)}
 .hero{position:absolute;z-index:2;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);top:clamp(84px,14vh,150px);opacity:var(--ho);transform:translate3d(0,var(--hy),0) scale(var(--hs));transform-origin:0 0;pointer-events:none}
 .eyebrow{margin:0 0 .9em;font:600 12px/1 Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
 h1,h2,h3{font-family:var(--disp);text-transform:uppercase;font-weight:800}
 h1{margin:0;font-size:clamp(3.2rem,13.4vw,12.5rem);line-height:.82;letter-spacing:-.005em;text-shadow:0 6px 40px #0008}
+.hero h1{font-size:clamp(3.2rem,min(13.4vw,22svh),12.5rem)}
 h1 small{display:block;font:600 .26em/1 var(--disp);letter-spacing:.12em;margin-bottom:.4em}h1 em{display:block;font-style:normal;color:var(--acc)}
 .sub{margin:20px 0 0;max-width:30ch;font-size:16px;opacity:.9}@media(min-width:761px){.sub{position:absolute;right:0;top:3.2rem;width:min(18vw,270px);margin:0}}
 .hint{position:absolute;z-index:5;left:clamp(20px,4vw,56px);bottom:clamp(18px,4vh,40px);width:120px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);opacity:var(--hint);pointer-events:none}
@@ -39,7 +40,8 @@ h1 small{display:block;font:600 .26em/1 var(--disp);letter-spacing:.12em;margin-
 .cap p{margin:0;font-size:clamp(16px,1.3vw,19px);max-width:33ch;opacity:.9}
 .cta{display:inline-flex;gap:10px;align-items:center;margin-top:26px;padding:15px 26px;border-radius:99px;background:var(--acc);color:#1a1205;font-weight:600;font-size:16px;transition:transform .35s var(--ease)}
 .cta:hover{transform:translateX(5px)}.cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}
-.panel{position:absolute;z-index:3;margin:0;left:33vw;top:54%;width:60vw;transform:translate3d(calc(var(--px)*1vw),calc(-50% + var(--py)*1vh),0) rotateX(var(--rx)) scale(var(--ps));will-change:transform}
+.panel-position{position:absolute;inset:0;z-index:3;perspective:1800px;transform:translateY(var(--panel-shift,0px));pointer-events:none}
+.panel{position:absolute;margin:0;left:33vw;top:54%;width:60vw;transform:translate3d(calc(var(--px)*1vw),calc(-50% + var(--py)*1vh),0) rotateX(var(--rx)) scale(var(--ps));will-change:transform}
 .frame{border-radius:14px;overflow:hidden;background:#0a1016;border:1px solid #ffffff2b;box-shadow:0 50px 120px #000c}
 .chrome{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:#101923;font-size:12px;color:var(--mut)}
 .chrome b{flex:none;width:9px;height:9px;border-radius:50%;background:#ffffff33}
@@ -54,7 +56,7 @@ h1 small{display:block;font:600 .26em/1 var(--disp);letter-spacing:.12em;margin-
 .rail button{min-width:46px;min-height:46px;display:flex;gap:8px;align-items:center;justify-content:center;background:none;border:0;color:var(--mut);font:600 12px Inter,sans-serif;letter-spacing:.14em;cursor:pointer}
 .rail button[aria-current=step]{color:var(--acc)}.rail .l{display:none}
 @media(max-width:760px){
-.panel{left:4vw;width:92vw;top:62%}.view{aspect-ratio:5/4}h1{font-size:17vw}.hint{display:none}.hl{left:6.5%;width:62%}
+.panel{left:4vw;width:92vw;top:62%}.view{aspect-ratio:5/4}.hero h1{font-size:min(17vw,15svh)}.hint{display:none}.hl{left:6.5%;width:62%}
 .hero{top:calc(78px + 4vh)}.hint{left:50%;margin-left:-60px;bottom:74px;text-align:center}
 .cap{left:20px;right:20px;width:auto;top:calc(84px + 3vh);transform:translate3d(0,var(--y,0px),0)}
 .cap h2{font-size:2.5rem;margin:10px 0 8px}.cap p{font-size:15px}.cta{margin-top:16px;padding:14px 22px}
@@ -63,9 +65,13 @@ h1 small{display:block;font:600 .26em/1 var(--disp);letter-spacing:.12em;margin-
 .co{right:3%;bottom:5%;padding:10px 14px}.chrome em{display:none}}
 .s{padding:clamp(72px,12vw,160px) clamp(20px,4vw,56px)}
 .s h2,footer h2{font-size:clamp(2.8rem,8vw,7rem);line-height:.88;margin:0 0 .5em}
+#sobre{background:#0a1118}
 .about{display:grid;gap:28px 6vw;max-width:1300px;margin:auto}@media(min-width:900px){.about{grid-template-columns:5fr 7fr}}
-.about p{font-size:clamp(20px,2.3vw,30px);line-height:1.35;margin:0;max-width:30ch}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}.tags li{padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--mut)}
+.about h2 span{color:var(--acc)}
+.about p{margin:0}
+.about .about-intro{font-size:clamp(24px,3.2vw,38px);line-height:1.25;letter-spacing:-.035em}
+.about .about-detail{margin-top:clamp(20px,3.3vw,34px);font-size:clamp(17px,2vw,21px);line-height:1.6;color:#b6bfc8}
+.tags{display:flex;flex-wrap:wrap;gap:12px 25px;margin:clamp(28px,5vw,52px) 0 0;padding:0;list-style:none;font-size:clamp(16px,2vw,20px);font-weight:500}
 .grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));max-width:1300px;margin:auto}
 .card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0b1117;transition:transform .5s var(--ease),border-color .3s}.card:hover{transform:translateY(-6px);border-color:#f2b54488}
 .card img{aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%}.card div{padding:20px 22px 26px}
@@ -112,13 +118,14 @@ footer p{margin:40px 0 0;font-size:13px;color:var(--mut)}
 <div class="cap"><i>02 / 03</i><h2>Cálculo da parada</h2><p>O relatório faz a conta sozinho: da parada das 14h10 às 14h35 resultam 25 minutos sem operar.</p></div>
 <div class="cap"><i>03 / 03</i><h2>Painel consolidado</h2><p>Todos os lançamentos viram um painel único, que mostra em qual equipamento e em qual horário a operação perdeu ritmo.</p>
 <a class="cta" href="#performance-operacional">Explorar o projeto <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-<figure class="panel"><div class="frame"><div class="chrome"><b></b><b></b><b></b><span>Relatório de Descarga · Terminal Demo</span><em>Dados demonstrativos</em></div>
+<div class="panel-position"><figure class="panel"><div class="frame"><div class="chrome"><b></b><b></b><b></b><span>Relatório de Descarga · Terminal Demo</span><em>Dados demonstrativos</em></div>
 <div class="view"><div class="cam"><img class="t" alt="Relatório de turno com registros de descarga e paradas"><img class="d" alt="Painel com indicadores de descarga, tempo parado e produtividade por equipamento"><div class="hl"></div></div>
-<div class="co" aria-hidden="true"><p>Parada · 14h10 → 14h35</p><b>25 min</b><small>Exemplo ilustrativo</small></div></div></div></figure>
+<div class="co" aria-hidden="true"><p>Parada · 14h10 → 14h35</p><b>25 min</b><small>Exemplo ilustrativo</small></div></div></div></figure></div>
 </div></section>
 
-<section class="s" id="sobre"><div class="about"><h2 data-r>Sobre</h2><div data-r>
-<p>Trabalho com operações, dados e planejamento. Crio ferramentas para descobrir onde o turno perdeu tempo e o que pode melhorar.</p>
+<section class="s" id="sobre"><div class="about"><h2 data-r>Sobre<span aria-hidden="true">.</span></h2><div data-r>
+<p class="about-intro">Sou Rubens Costa. Trabalho com operações, dados e planejamento.</p>
+<p class="about-detail">Meus projetos partem de perguntas que encontro no dia a dia. No terminal, queria saber em que ponto do turno perdemos tempo. Na academia, queria acompanhar minha evolução sem perder o histórico dos treinos.</p>
 <ul class="tags"><li>Python</li><li>Power BI</li><li>Supabase</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li></ul></div></div></section>
 
 <section class="s" id="projetos"><h2 data-r style="max-width:1300px;margin-inline:auto">Projetos</h2><div class="grid"></div></section>
@@ -164,10 +171,25 @@ tick()}
 addEventListener('hashchange',route);
 
 const run=$('.run'),st=$('.stage'),rm=matchMedia('(prefers-reduced-motion:reduce)'),mob=matchMedia('(max-width:760px)');
+const hero=$('.hero'),subtitle=hero.querySelector('.sub'),panel=$('.panel'),panelPosition=$('.panel-position');
 const caps=[...st.querySelectorAll('.cap')],dots=[...st.querySelectorAll('.rail button')];
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ss=(a,b,v)=>{const x=cl((v-a)/(b-a));return x*x*(3-2*x)},lp=(a,b,t)=>a+(b-a)*t;
-let cur=0,ready=0,pend=0;const set=(k,v)=>st.style.setProperty(k,v);
+let panelShift=0,cur=0,ready=0,pend=0;const set=(k,v)=>st.style.setProperty(k,v);
 function tick(){if(!pend){pend=1;requestAnimationFrame(frame)}}
+function positionPanel(titleExit){
+  let shift=0;
+  if(titleExit<1){
+    const titleEnd=Math.max(hero.getBoundingClientRect().bottom,subtitle.getBoundingClientRect().bottom);
+    // The outer translation keeps this baseline independent of the panel's tilt and zoom.
+    const panelTop=panel.getBoundingClientRect().top-panelShift;
+    const gap=cl(st.clientHeight*.022,12,24);
+    const offset=titleEnd+gap-panelTop;
+    const blend=offset>0?cl((1-titleExit)/(1-1/1.3)):1-titleExit;
+    shift=offset*blend;
+  }
+  panelShift=shift;
+  panelPosition.style.setProperty('--panel-shift',shift+'px');
+}
 function frame(){pend=0;if(home.hidden)return;
 const L=run.offsetHeight-st.offsetHeight,tgt=cl(-run.getBoundingClientRect().top,0,L)/L,m=mob.matches,r=rm.matches;
 cur=(!ready||r)?tgt:lp(cur,tgt,m?.24:.15);ready=1;if(Math.abs(cur-tgt)<.0004)cur=tgt;
@@ -176,6 +198,7 @@ set('--bs',r?1.08:(1.04+p*.2).toFixed(4));set('--by',r?'0%':(-p*3).toFixed(3)+'%
 set('--ho',cl(1-e1*1.3).toFixed(3));set('--hy',(-e1*70).toFixed(1)+'px');set('--hs',(1-e1*.08).toFixed(4));set('--hint',cl(1-p*14).toFixed(3));
 set('--px',(m?0:lp(-13,0,e1)).toFixed(3));set('--py',(m?lp(22,0,e1):lp(41,0,e1)).toFixed(3));
 set('--ps',((m?lp(1.1,1,e1):lp(1.28,1,e1))+0).toFixed(4));set('--rx',r?'0deg':lp(7,0,e1).toFixed(2)+'deg');
+positionPanel(e1);
 const T=m?{x:.34,y:.44,s:1.8}:{x:.26,y:.44,s:2.2};
 set('--ox',T.x*100+'%');set('--oy',T.y*100+'%');set('--tx',((.5-T.x)*z*100).toFixed(3)+'%');set('--ty',((.5-T.y)*z*100).toFixed(3)+'%');set('--zs',(1+z*(T.s-1)).toFixed(4));
 set('--s2',e3.toFixed(3));set('--hl',(z*z).toFixed(3));set('--co',(ss(.46,.52,p)*(1-ss(.62,.68,p))).toFixed(3));
@@ -184,6 +207,10 @@ caps.forEach((c,i)=>{const[en,ex]=E[i],o=cl((en-.5)*2)*cl(1-ex*2);c.style.setPro
 const a=p>=.64?3:p>=.40?2:p>=.10?1:0;dots.forEach((b,i)=>b.setAttribute('aria-current',a===i+1?'step':'false'));
 if(cur!==tgt)tick()}
 addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);
+const openingResize=new ResizeObserver(tick);
+openingResize.observe(hero);
+openingResize.observe(subtitle);
+openingResize.observe(st);
 [.34,.58,.9].forEach((q,i)=>dots[i].onclick=()=>{const L=run.offsetHeight-st.offsetHeight;scrollTo({top:run.offsetTop+q*L,behavior:rm.matches?'instant':'smooth'})});
 route();
 </script>
