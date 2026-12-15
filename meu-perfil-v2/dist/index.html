@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <title>Rubens Costa · Dados e operações</title>
-<meta name="claude:search" content="Portfólio pessoal de Rubens Costa, com foco em dados e operações. A abertura é uma cena fixa em tela cheia, guiada pela rolagem, sobre o Dashboard de Performance Operacional de um terminal portuário. Há cinco estudos de caso. Visual escuro, tipografia condensada e destaque âmbar.">
-<meta name="description" content="Portfólio de Rubens Costa: ferramentas de dados e operação, com cinco estudos de caso.">
+<meta name="claude:search" content="Portfólio pessoal de Rubens Costa, com foco em dados e operações. A abertura é uma cena fixa em tela cheia, guiada pela rolagem, sobre o Dashboard de Performance Operacional de um terminal portuário. Há quatro estudos de caso. Visual escuro, tipografia condensada e destaque âmbar.">
+<meta name="description" content="Portfólio de Rubens Costa: ferramentas de dados e operação, com quatro estudos de caso.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#05080c">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305080c'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='800' text-anchor='middle' fill='%23f2b544' font-family='Arial'%3ERC%3C/text%3E%3C/svg%3E">
@@ -72,18 +72,56 @@ h1 small{display:block;font:600 .26em/1 var(--disp);letter-spacing:.12em;margin-
 .about .about-intro{font-size:clamp(24px,3.2vw,38px);line-height:1.25;letter-spacing:-.035em}
 .about .about-detail{margin-top:clamp(20px,3.3vw,34px);font-size:clamp(17px,2vw,21px);line-height:1.6;color:#b6bfc8}
 .tags{display:flex;flex-wrap:wrap;gap:12px 25px;margin:clamp(28px,5vw,52px) 0 0;padding:0;list-style:none;font-size:clamp(16px,2vw,20px);font-weight:500}
-.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));max-width:1300px;margin:auto}
-.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0b1117;transition:transform .5s var(--ease),border-color .3s}.card:hover{transform:translateY(-6px);border-color:#f2b54488}
-.card img{aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%}.card div{padding:20px 22px 26px}
-.card small{color:var(--acc);letter-spacing:.14em;font-size:12px;font-weight:600}.card h3{font-size:2.1rem;line-height:1;margin:8px 0}.card p{margin:0;color:var(--mut);font-size:15px}
-@media(min-width:900px){.card:first-child{grid-column:span 2}.card:first-child img{aspect-ratio:21/9}}
+#projetos{padding-block:clamp(56px,7vw,100px) clamp(64px,8vw,112px)}
+.projects-shell{max-width:1560px;margin:auto}
+.projects-shell>h2{margin-bottom:clamp(26px,4vw,56px)}
+.projects-index{border-top:1px solid var(--line)}
+.project-entry{border-bottom:1px solid var(--line)}
+.project-selector{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 18px;align-items:center;
+  padding:20px 18px 20px 22px;border-inline-start:2px solid transparent;
+  cursor:pointer;list-style:none;transition:background .24s,color .24s;
+}
+.project-selector::-webkit-details-marker{display:none}
+.project-selector:focus-visible{outline-offset:-4px}
+.project-selector:hover{background:#ffffff0a}
+.project-selector strong{font-size:clamp(16px,1.65vw,23px);font-weight:600;line-height:1.2;letter-spacing:-.024em}
+.project-selector span:not(.project-arrow){grid-column:1;grid-row:2;color:var(--mut);font-size:clamp(13px,1.2vw,15px);line-height:1.4}
+.project-arrow{grid-column:2;grid-row:1/3;color:var(--mut);font-size:20px;line-height:1}
+.project-entry[open]>.project-selector{border-color:var(--acc);background:#f2b5440b}
+.project-entry[open]>.project-selector :is(strong,.project-arrow){color:var(--acc)}
+.project-preview{margin:0 0 16px;border:1px solid var(--line);background:#0b1117}
+.project-media{display:grid;place-items:center;min-height:0;margin:0;background:#0d1821}
+.project-media img{width:100%;height:100%;object-fit:contain;object-position:center}
+.project-media.has-image{display:block;height:clamp(170px,55vw,370px);padding:clamp(10px,2vw,24px)}
+.project-preview-copy{padding:clamp(18px,2.1vw,30px);border-top:1px solid var(--line)}
+.project-preview h3{font-size:clamp(24px,3vw,45px);line-height:.95;margin:0 0 10px}
+.project-preview p{color:var(--mut);font-size:clamp(14px,1.25vw,17px);margin:0;max-width:58ch}
+.project-link{display:inline-flex;align-items:center;min-height:44px;gap:10px;margin-top:10px;color:var(--acc);font-size:14px;font-weight:600}
+.project-link:hover{text-decoration:underline;text-underline-offset:.3em}
+@media(min-width:960px){
+  .projects-index{--index-width:31%;--index-gap:clamp(28px,4vw,72px);position:relative;min-height:clamp(520px,39vw,620px);border:0}
+  .project-entry{width:var(--index-width)}
+  .project-entry:first-child{border-top:1px solid var(--line)}
+  .project-selector{min-height:85px}
+  .project-preview{position:absolute;inset:0 0 auto calc(var(--index-width) + var(--index-gap));margin:0}
+  .project-media.has-image{height:clamp(255px,25vw,410px)}
+  .project-media.has-image{padding:0}
+  .project-media img{object-fit:cover;object-position:center top}
+  .project-preview-copy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 20px;align-items:end}
+  .project-link{margin-top:0;white-space:nowrap}
+}
+@media(prefers-reduced-motion:no-preference){
+  .project-entry[open] .project-preview{animation:project-reveal .32s var(--ease) both}
+  @keyframes project-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+}
 footer{padding:clamp(72px,10vw,140px) clamp(20px,4vw,56px) 56px;border-top:1px solid var(--line);max-width:1300px;margin:auto}
 .links{display:flex;gap:12px;flex-wrap:wrap}.links a{padding:16px 28px;border:1px solid var(--line);border-radius:99px;font-weight:500;transition:.3s}.links a:hover{background:var(--ink);color:#000}
 footer p{margin:40px 0 0;font-size:13px;color:var(--mut)}
 #case{padding:clamp(96px,12vw,150px) clamp(20px,4vw,56px) 80px;max-width:1200px;margin:auto}
 #case h1{font-size:clamp(3rem,10vw,8rem);line-height:.88;margin:.1em 0 .2em;text-shadow:none}
 .back{display:inline-block;padding:12px 0;font-size:14px;color:var(--mut)}.lead{font-size:clamp(20px,2.4vw,30px);line-height:1.3;max-width:30ch;margin:0 0 26px}
-.shots{display:grid;gap:22px;margin:40px 0}.shots figure{margin:0}.shots img{border-radius:14px;border:1px solid var(--line);width:100%}.shots .sq img{max-width:560px}
+.shots{display:grid;gap:22px;margin:40px 0}.shots figure{margin:0}.shots img{border-radius:14px;border:1px solid var(--line);width:100%}
 .shots figcaption{font-size:13px;color:var(--mut);padding:10px 2px}
 .cols{display:grid;gap:30px 48px;margin:0 0 44px}@media(min-width:900px){.cols{grid-template-columns:1fr 1fr}}
 #case h3{font-size:1.9rem;line-height:1;color:var(--acc);margin:0 0 12px}#case p{margin:0}
@@ -92,7 +130,7 @@ footer p{margin:40px 0 0;font-size:13px;color:var(--mut)}
 .flow li:before{content:counter(f);flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#1a1205;display:grid;place-items:center;font-weight:700;font-size:13px}
 .act{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.act .cta{margin:0}.more{padding:12px 0;color:var(--mut)}.more:hover{color:var(--ink)}
 .js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.js [data-r].in{opacity:1;transform:none}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js [data-r]{opacity:1;transform:none;transition:none}.card,.cta{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js [data-r]{opacity:1;transform:none;transition:none}.project-selector,.cta{transition:none}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
@@ -128,7 +166,12 @@ footer p{margin:40px 0 0;font-size:13px;color:var(--mut)}
 <p class="about-detail">Meus projetos partem de perguntas que encontro no dia a dia. No terminal, queria saber em que ponto do turno perdemos tempo. Na academia, queria acompanhar minha evolução sem perder o histórico dos treinos.</p>
 <ul class="tags"><li>Python</li><li>Power BI</li><li>Supabase</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li></ul></div></div></section>
 
-<section class="s" id="projetos"><h2 data-r style="max-width:1300px;margin-inline:auto">Projetos</h2><div class="grid"></div></section>
+<section class="s" id="projetos" aria-labelledby="projetos-titulo">
+  <div class="projects-shell">
+    <h2 id="projetos-titulo">Projetos</h2>
+    <div class="projects-index"></div>
+  </div>
+</section>
 
 <footer id="contato"><h2 data-r>Contato</h2><div class="links" data-r>
 <a href="https://www.linkedin.com/in/rubens-hcosta/" target="_blank" rel="noopener">LinkedIn ↗</a>
@@ -138,24 +181,45 @@ footer p{margin:40px 0 0;font-size:13px;color:var(--mut)}
 <main id="case" tabindex="-1" hidden></main>
 
 <script>
-const IMG={dash:'assets/operacional-dashboard.webp',turno:'assets/operacional-turno.webp',train:'assets/rhc-training.webp',ana:'assets/rhc-analytics.webp',trip:'assets/h-ntrip.webp',insp:'assets/inspecto.webp'};
+const IMG={dash:'assets/operacional-dashboard.webp',turno:'assets/operacional-turno.webp',train:'assets/rhc-training.webp',ana:'assets/rhc-analytics.webp',trip:'assets/h-ntrip.webp'};
 const C=[
 {s:'performance-operacional',t:'Performance Operacional',h:'Decisões operacionais sem esperar pelo fechamento',p:'Somar os resultados do dia e do mês levava horas e escondia os desvios enquanto a operação ainda estava acontecendo.',so:'Reunir os registros de turno, descargas e paradas em um só painel, atualizado a cada lançamento.',f:['Registro do turno','Conferência e soma','Indicadores','Decisão no pátio'],d:'Manter planilhas Excel como base inicial aproveitou o histórico que já existia. O projeto já prevê a troca futura por um banco de dados.',r:'Segundo a documentação, a atualização diária passou de 3 horas para tempo real, e a mensal, de 24 horas para tempo real. Os dados da demonstração são fictícios.',k:'Python · Flask · OpenPyXL',u:'https://dashboard-de-performance-operacional.onrender.com',l:'Ver demonstração online',i:['dash','turno'],a:['Painel com indicadores de descarga, tempo parado e produtividade por equipamento','Relatório de turno com registros de descarga e paradas'],demo:1},
 {s:'rhc-training',t:'RHC Training',h:'Acompanhar a evolução sem perder o histórico',p:'Cargas e repetições de cada treino precisam ficar guardadas e organizadas, em qualquer dispositivo.',so:'Aplicativo pensado para o celular, com histórico, sugestão de progressão, sincronização e fotos privadas.',f:['Planejar o treino','Registrar as séries','Salvar o histórico','Acompanhar a evolução'],d:'Cada pessoa só acessa os próprios dados. A sugestão de mais carga considera as repetições realmente feitas.',r:'As funções estão documentadas. Não há medição verificada de ganho de produtividade.',k:'React · PostgreSQL · PWA',u:'',i:['train'],a:['Tela do aplicativo RHC Training com o histórico de treinos']},
 {s:'rhc-analytics',t:'RHC Training Analytics',h:'Transformar registros em indicadores confiáveis',p:'Os dados de um aplicativo nem sempre chegam prontos para análise.',so:'Um fluxo que organiza os treinos registrados em um modelo de análise, para acompanhar frequência, volume e evolução.',f:['Aplicativo','Supabase','Bronze','Silver','Gold','Parquet','Power BI'],d:'Manter no catálogo exercícios nunca feitos e separar sessões, execuções e séries evita perder referências e contagens duplicadas.',r:'O relatório traz visão geral e evolução por exercício. A atualização é por cópia periódica e ainda tem etapas manuais.',k:'Python · Pandas · Parquet · Power BI',u:'https://app.powerbi.com/view?r=eyJrIjoiNzcwYTIzZTktNzY5Ni00ZTM1LWFkNTEtZWRkODRmYWM0MzczIiwidCI6IjUzM2FlNjZjLTI1NjktNGNjNS04YTZkLThiMDdhOWFlNzBlMyJ9',l:'Ver relatório no Power BI',i:['ana'],a:['Relatório do Power BI com filtros, frequência semanal e volume de treino']},
-{s:'h-ntrip',t:'H-NTrip',h:'Organizar uma viagem em um só lugar',p:'Roteiro, gastos, documentos e tarefas costumam ficar espalhados em vários lugares.',so:'Um espaço privado que reúne planejamento, orçamento, listas de tarefas e memórias da viagem.',f:['Criar a viagem','Planejar o roteiro','Controlar os gastos','Dividir tarefas','Guardar memórias'],d:'Os dados ficam separados por espaço de trabalho, documentos e fotos em armazenamento privado, e cada papel tem suas permissões.',r:'A versão 1.0.0 está documentada. Não há medição verificada de tempo economizado.',k:'Next.js · TypeScript · Supabase',u:'https://h-ntrip.rubens19962.workers.dev/',l:'Abrir o H-NTrip',i:['trip'],a:['Tela do H-NTrip com roteiro e planejamento da viagem']},
-{s:'inspecto',t:'Inspecto',h:'Padronizar inspeções e acompanhar pendências',p:'Inspeções precisam de critérios iguais, histórico e dados separados entre organizações.',so:'Auditorias com questionários, pontuação, evidências e uma análise automática feita em segundo plano.',f:['Definir critérios','Registrar a inspeção','Calcular a pontuação','Analisar as evidências','Acompanhar resultados'],d:'A análise automática roda em uma fila, para não travar a tela. Há permissões e isolamento por organização.',r:'A arquitetura e a implementação estão descritas no repositório. Implantação e resultados de negócio não foram verificados.',k:'TypeScript · Express · PostgreSQL · Redis',u:'',i:['insp'],a:['Tela do Inspecto com uma inspeção 5S'],sq:1}];
+{s:'h-ntrip',t:'H-NTrip',h:'Organizar uma viagem em um só lugar',p:'Roteiro, gastos, documentos e tarefas costumam ficar espalhados em vários lugares.',so:'Um espaço privado que reúne planejamento, orçamento, listas de tarefas e memórias da viagem.',f:['Criar a viagem','Planejar o roteiro','Controlar os gastos','Dividir tarefas','Guardar memórias'],d:'Os dados ficam separados por espaço de trabalho, documentos e fotos em armazenamento privado, e cada papel tem suas permissões.',r:'A versão 1.0.0 está documentada. Não há medição verificada de tempo economizado.',k:'Next.js · TypeScript · Supabase',u:'https://h-ntrip.rubens19962.workers.dev/',l:'Abrir o H-NTrip',i:['trip'],a:['Tela do H-NTrip com roteiro e planejamento da viagem']}];
 
 const $=s=>document.querySelector(s),home=$('#home'),M=$('#case');
 const Z={t:IMG.turno,d:IMG.dash};$('.cam .t').src=Z.t;$('.cam .d').src=Z.d;
-$('.grid').innerHTML=C.map((c,n)=>`<a class="card" data-r href="#${c.s}"><img src="${IMG[c.i[0]]}" alt="${c.a[0]}" loading="lazy"><div><small>0${n+1}</small><h3>${c.t}</h3><p>${c.h}</p></div></a>`).join('');
+const projectNotes={
+  'performance-operacional':'Demora para fechar o turno',
+  'rhc-training':'Histórico de cargas e repetições',
+  'rhc-analytics':'Registros de treino difíceis de analisar',
+  'h-ntrip':'Roteiros e gastos espalhados',
+};
+const projectIndex=$('.projects-index');
+projectIndex.innerHTML=C.map(c=>{
+  return `<details class="project-entry" name="projects"${c.s==='performance-operacional'?' open':''}>
+    <summary class="project-selector"><strong>${c.t}</strong><span>${projectNotes[c.s]}</span><span class="project-arrow" aria-hidden="true">→</span></summary>
+    <div class="project-preview">
+      <figure class="project-media has-image"><img src="${IMG[c.i[0]]}" alt="${c.a[0]}" loading="lazy"></figure>
+      <div class="project-preview-copy">
+        <div><h3>${c.h}</h3><p>${c.so}</p></div>
+        <a class="project-link" href="#${c.s}">Abrir estudo de caso <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </details>`;
+}).join('');
+projectIndex.addEventListener('click',event=>{
+  const summary=event.target.closest('summary');
+  if(summary?.parentElement.open)event.preventDefault();
+});
 const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
 const reveal=()=>document.querySelectorAll('[data-r]:not(.in)').forEach(e=>io.observe(e));reveal();
 
 function render(c){const n=C[(C.indexOf(c)+1)%C.length];
-M.innerHTML=`<a class="back" href="#projetos">← Voltar ao portfólio</a><p class="eyebrow">Estudo de caso · 0${C.indexOf(c)+1}/05</p><h1>${c.t}</h1><p class="lead">${c.h}</p>
+M.innerHTML=`<a class="back" href="#projetos">← Voltar ao portfólio</a><p class="eyebrow">Estudo de caso · ${String(C.indexOf(c)+1).padStart(2,'0')}/${String(C.length).padStart(2,'0')}</p><h1>${c.t}</h1><p class="lead">${c.h}</p>
 <ul class="tags">${c.k.split(' · ').map(x=>`<li>${x}</li>`).join('')}</ul>
-<div class="shots">${c.i.map((k,j)=>`<figure class="${c.sq?'sq':''}"><img src="${IMG[k]}" alt="${c.a[j]}"><figcaption>${c.demo?'Dados demonstrativos · ':'Captura real do projeto · '}${c.a[j]}</figcaption></figure>`).join('')}</div>
+<div class="shots">${c.i.map((k,j)=>`<figure><img src="${IMG[k]}" alt="${c.a[j]}"><figcaption>${c.demo?'Dados demonstrativos · ':'Captura real do projeto · '}${c.a[j]}</figcaption></figure>`).join('')}</div>
 <div class="cols"><div><h3>O problema</h3><p>${c.p}</p></div><div><h3>A solução</h3><p>${c.so}</p></div></div>
 <h3>O fluxo</h3><ol class="flow">${c.f.map(x=>`<li>${x}</li>`).join('')}</ol>
 <div class="cols"><div><h3>Decisão de projeto</h3><p>${c.d}</p></div><div><h3>Resultado</h3><p>${c.r}</p></div></div>
