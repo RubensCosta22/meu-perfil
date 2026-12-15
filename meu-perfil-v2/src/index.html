@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Rubens Costa · Dados e operações</title>
+<meta name="claude:search" content="Portfólio pessoal de Rubens Costa, com foco em dados e operações. A abertura é uma cena fixa em tela cheia, guiada pela rolagem, sobre o Dashboard de Performance Operacional de um terminal portuário. Há cinco estudos de caso. Visual escuro, tipografia condensada e destaque âmbar.">
+<meta name="description" content="Portfólio de Rubens Costa: ferramentas de dados e operação, com cinco estudos de caso.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05080c">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2305080c'/%3E%3Ctext x='16' y='22' font-size='15' font-weight='800' text-anchor='middle' fill='%23f2b544' font-family='Arial'%3ERC%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#05080c;--ink:#f4f0e8;--mut:rgba(244,240,232,.66);--acc:#f2b544;--line:rgba(244,240,232,.15);--ease:cubic-bezier(.22,1,.36,1);--disp:'Barlow Condensed','Arial Narrow',Impact,sans-serif;color-scheme:dark}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+html{overflow-x:clip;scroll-behavior:smooth;scroll-padding-top:72px}
+body{font:400 17px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
+::selection{background:var(--acc);color:#1a1205}
+:focus-visible{outline:3px solid #fff;outline-offset:3px;border-radius:6px}
+[hidden]{display:none!important}
+.skip{position:absolute;left:12px;top:-70px;z-index:99;background:#fff;color:#000;padding:12px 18px;border-radius:99px}.skip:focus{top:12px}
+.bar{position:fixed;inset:0 0 auto;z-index:20;display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top,0px)) clamp(20px,4vw,56px) 14px;background:linear-gradient(#05080cdd,#05080c00)}
+.logo{font:800 32px/1 var(--disp);letter-spacing:.02em;padding:6px 0}.logo i{color:var(--acc);font-style:normal}
+.bar nav{display:flex;gap:2px}.bar nav a{padding:13px 15px;border-radius:99px;font-size:14px;font-weight:500;color:var(--mut);transition:.25s}.bar nav a:hover{color:var(--ink);background:#ffffff14}
+.run{position:relative;height:560vh;height:560svh}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;isolation:isolate;perspective:1800px;--bs:1.05;--by:0%;--sh:.55;--ho:1;--hy:0px;--hs:1;--px:0;--py:0;--ps:1;--rx:0deg;--ox:50%;--oy:50%;--tx:0%;--ty:0%;--zs:1;--s2:0;--hl:0;--co:0;--hint:1}
+.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 50%;transform:translate3d(0,var(--by),0) scale(var(--bs));will-change:transform}
+.shade{position:absolute;inset:0;opacity:var(--sh);background:linear-gradient(90deg,#05080cf0,#05080c66 62%,#05080c99),linear-gradient(0deg,#05080c,#05080c00 45%)}
+.hero{position:absolute;z-index:2;left:clamp(20px,4vw,56px);right:clamp(20px,4vw,56px);top:clamp(84px,14vh,150px);opacity:var(--ho);transform:translate3d(0,var(--hy),0) scale(var(--hs));transform-origin:0 0;pointer-events:none}
+.eyebrow{margin:0 0 .9em;font:600 12px/1 Inter,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--acc)}
+h1,h2,h3{font-family:var(--disp);text-transform:uppercase;font-weight:800}
+h1{margin:0;font-size:clamp(3.2rem,13.4vw,12.5rem);line-height:.82;letter-spacing:-.005em;text-shadow:0 6px 40px #0008}
+h1 small{display:block;font:600 .26em/1 var(--disp);letter-spacing:.12em;margin-bottom:.4em}h1 em{display:block;font-style:normal;color:var(--acc)}
+.sub{margin:20px 0 0;max-width:30ch;font-size:16px;opacity:.9}@media(min-width:761px){.sub{position:absolute;right:0;top:3.2rem;width:min(18vw,270px);margin:0}}
+.hint{position:absolute;z-index:5;left:clamp(20px,4vw,56px);bottom:clamp(18px,4vh,40px);width:120px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--mut);opacity:var(--hint);pointer-events:none}
+.cap{position:absolute;z-index:4;left:clamp(20px,4vw,56px);top:50%;width:min(29vw,430px);opacity:var(--o,0);visibility:hidden;transform:translate3d(0,calc(-50% + var(--y,0px)),0);will-change:transform,opacity}
+.cap i{font:600 12px/1 Inter,sans-serif;letter-spacing:.22em;color:var(--acc);font-style:normal}
+.cap h2{margin:14px 0 14px;font-size:clamp(2.6rem,5.2vw,4.8rem);line-height:.9}
+.cap p{margin:0;font-size:clamp(16px,1.3vw,19px);max-width:33ch;opacity:.9}
+.cta{display:inline-flex;gap:10px;align-items:center;margin-top:26px;padding:15px 26px;border-radius:99px;background:var(--acc);color:#1a1205;font-weight:600;font-size:16px;transition:transform .35s var(--ease)}
+.cta:hover{transform:translateX(5px)}.cta svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2}
+.panel{position:absolute;z-index:3;margin:0;left:33vw;top:54%;width:60vw;transform:translate3d(calc(var(--px)*1vw),calc(-50% + var(--py)*1vh),0) rotateX(var(--rx)) scale(var(--ps));will-change:transform}
+.frame{border-radius:14px;overflow:hidden;background:#0a1016;border:1px solid #ffffff2b;box-shadow:0 50px 120px #000c}
+.chrome{display:flex;align-items:center;gap:7px;height:34px;padding:0 14px;background:#101923;font-size:12px;color:var(--mut)}
+.chrome b{flex:none;width:9px;height:9px;border-radius:50%;background:#ffffff33}
+.chrome span{margin-left:8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chrome em{margin-left:auto;padding-left:10px;font-style:normal;color:var(--acc);font-weight:600;white-space:nowrap}
+.view{position:relative;aspect-ratio:16/9;overflow:hidden;background:#fff}
+.cam{position:absolute;inset:0;transform-origin:var(--ox) var(--oy);transform:translate3d(var(--tx),var(--ty),0) scale(var(--zs));will-change:transform}
+.cam img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top}.cam .d{opacity:var(--s2)}
+.hl{position:absolute;left:4.4%;top:40.2%;width:42%;height:3.1%;border:2px solid var(--acc);border-radius:3px;box-shadow:0 0 0 3px #f2b54455;opacity:var(--hl)}
+.co{position:absolute;z-index:2;right:4%;bottom:7%;padding:14px 20px 16px;border-radius:14px;background:#05080cf5;border:1px solid #f2b54477;opacity:var(--co);transform:translateY(calc((1 - var(--co))*18px));font-size:13px;line-height:1.35}
+.co p{margin:0}.co b{display:block;font:800 clamp(2.2rem,4.2vw,3.6rem)/1 var(--disp);color:var(--acc);margin:4px 0}.co small{display:block;color:var(--mut);font-size:11px}
+.rail{position:absolute;z-index:6;right:clamp(8px,1.6vw,26px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column}
+.rail button{min-width:46px;min-height:46px;display:flex;gap:8px;align-items:center;justify-content:center;background:none;border:0;color:var(--mut);font:600 12px Inter,sans-serif;letter-spacing:.14em;cursor:pointer}
+.rail button[aria-current=step]{color:var(--acc)}.rail .l{display:none}
+@media(max-width:760px){
+.panel{left:4vw;width:92vw;top:62%}.view{aspect-ratio:5/4}h1{font-size:17vw}.hint{display:none}.hl{left:6.5%;width:62%}
+.hero{top:calc(78px + 4vh)}.hint{left:50%;margin-left:-60px;bottom:74px;text-align:center}
+.cap{left:20px;right:20px;width:auto;top:calc(84px + 3vh);transform:translate3d(0,var(--y,0px),0)}
+.cap h2{font-size:2.5rem;margin:10px 0 8px}.cap p{font-size:15px}.cta{margin-top:16px;padding:14px 22px}
+.rail{top:auto;bottom:calc(12px + env(safe-area-inset-bottom,0px));left:12px;right:12px;transform:none;flex-direction:row;justify-content:space-between;background:#05080ccc;border-radius:99px;padding:0 6px;backdrop-filter:blur(10px)}
+.rail button{flex:1;font-size:11px}.rail .l{display:inline;letter-spacing:.06em;text-transform:uppercase}
+.co{right:3%;bottom:5%;padding:10px 14px}.chrome em{display:none}}
+.s{padding:clamp(72px,12vw,160px) clamp(20px,4vw,56px)}
+.s h2,footer h2{font-size:clamp(2.8rem,8vw,7rem);line-height:.88;margin:0 0 .5em}
+.about{display:grid;gap:28px 6vw;max-width:1300px;margin:auto}@media(min-width:900px){.about{grid-template-columns:5fr 7fr}}
+.about p{font-size:clamp(20px,2.3vw,30px);line-height:1.35;margin:0;max-width:30ch}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0;list-style:none}.tags li{padding:8px 14px;border:1px solid var(--line);border-radius:99px;font-size:14px;color:var(--mut)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));max-width:1300px;margin:auto}
+.card{display:flex;flex-direction:column;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0b1117;transition:transform .5s var(--ease),border-color .3s}.card:hover{transform:translateY(-6px);border-color:#f2b54488}
+.card img{aspect-ratio:16/10;object-fit:cover;object-position:top;width:100%}.card div{padding:20px 22px 26px}
+.card small{color:var(--acc);letter-spacing:.14em;font-size:12px;font-weight:600}.card h3{font-size:2.1rem;line-height:1;margin:8px 0}.card p{margin:0;color:var(--mut);font-size:15px}
+@media(min-width:900px){.card:first-child{grid-column:span 2}.card:first-child img{aspect-ratio:21/9}}
+footer{padding:clamp(72px,10vw,140px) clamp(20px,4vw,56px) 56px;border-top:1px solid var(--line);max-width:1300px;margin:auto}
+.links{display:flex;gap:12px;flex-wrap:wrap}.links a{padding:16px 28px;border:1px solid var(--line);border-radius:99px;font-weight:500;transition:.3s}.links a:hover{background:var(--ink);color:#000}
+footer p{margin:40px 0 0;font-size:13px;color:var(--mut)}
+#case{padding:clamp(96px,12vw,150px) clamp(20px,4vw,56px) 80px;max-width:1200px;margin:auto}
+#case h1{font-size:clamp(3rem,10vw,8rem);line-height:.88;margin:.1em 0 .2em;text-shadow:none}
+.back{display:inline-block;padding:12px 0;font-size:14px;color:var(--mut)}.lead{font-size:clamp(20px,2.4vw,30px);line-height:1.3;max-width:30ch;margin:0 0 26px}
+.shots{display:grid;gap:22px;margin:40px 0}.shots figure{margin:0}.shots img{border-radius:14px;border:1px solid var(--line);width:100%}.shots .sq img{max-width:560px}
+.shots figcaption{font-size:13px;color:var(--mut);padding:10px 2px}
+.cols{display:grid;gap:30px 48px;margin:0 0 44px}@media(min-width:900px){.cols{grid-template-columns:1fr 1fr}}
+#case h3{font-size:1.9rem;line-height:1;color:var(--acc);margin:0 0 12px}#case p{margin:0}
+.flow{display:flex;flex-wrap:wrap;gap:10px;list-style:none;padding:0;margin:0 0 48px;counter-reset:f}
+.flow li{counter-increment:f;display:flex;gap:10px;align-items:center;padding:10px 18px 10px 10px;border:1px solid var(--line);border-radius:99px}
+.flow li:before{content:counter(f);flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);color:#1a1205;display:grid;place-items:center;font-weight:700;font-size:13px}
+.act{display:flex;gap:22px;align-items:center;flex-wrap:wrap}.act .cta{margin:0}.more{padding:12px 0;color:var(--mut)}.more:hover{color:var(--ink)}
+.js [data-r]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}.js [data-r].in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js [data-r]{opacity:1;transform:none;transition:none}.card,.cta{transition:none}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<a class="skip" href="#projetos">Pular para projetos</a>
+<header class="bar"><a class="logo" href="#top" aria-label="RC., início">RC<i>.</i></a>
+<nav aria-label="Principal"><a href="#projetos">Projetos</a><a href="#sobre">Sobre</a><a href="#contato">Contato</a></nav></header>
+
+<div id="home">
+<section class="run" id="top" aria-label="Dashboard de Performance Operacional">
+<div class="stage">
+<img class="bg" src="{{scene0}}" alt="Navio carregando grãos em um terminal portuário ao entardecer">
+<div class="shade"></div>
+<div class="hero"><p class="eyebrow">Projeto em destaque</p>
+<h1><small>Dashboard de</small>Performance <em>Operacional</em></h1>
+<p class="sub">Cada descarga e cada parada do turno viram um painel de decisão.</p></div>
+<p class="hint" aria-hidden="true">Role para começar ↓</p>
+<div class="rail" role="group" aria-label="Momentos da apresentação">
+<button type="button" aria-label="Momento 1: Registro do turno">01<span class="l">Registro</span></button>
+<button type="button" aria-label="Momento 2: Cálculo da parada">02<span class="l">Parada</span></button>
+<button type="button" aria-label="Momento 3: Painel consolidado">03<span class="l">Painel</span></button></div>
+<div class="cap"><i>01 / 03</i><h2>Registro do turno</h2><p>Aqui a equipe anota, durante o turno, o que foi descarregado e cada vez que a operação parou.</p></div>
+<div class="cap"><i>02 / 03</i><h2>Cálculo da parada</h2><p>O relatório faz a conta sozinho: da parada das 14h10 às 14h35 resultam 25 minutos sem operar.</p></div>
+<div class="cap"><i>03 / 03</i><h2>Painel consolidado</h2><p>Todos os lançamentos viram um painel único, que mostra em qual equipamento e em qual horário a operação perdeu ritmo.</p>
+<a class="cta" href="#performance-operacional">Explorar o projeto <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+<figure class="panel"><div class="frame"><div class="chrome"><b></b><b></b><b></b><span>Relatório de Descarga · Terminal Demo</span><em>Dados demonstrativos</em></div>
+<div class="view"><div class="cam"><img class="t" alt="Relatório de turno com registros de descarga e paradas"><img class="d" alt="Painel com indicadores de descarga, tempo parado e produtividade por equipamento"><div class="hl"></div></div>
+<div class="co" aria-hidden="true"><p>Parada · 14h10 → 14h35</p><b>25 min</b><small>Exemplo ilustrativo</small></div></div></div></figure>
+</div></section>
+
+<section class="s" id="sobre"><div class="about"><h2 data-r>Sobre</h2><div data-r>
+<p>Trabalho com operações, dados e planejamento. Crio ferramentas para descobrir onde o turno perdeu tempo e o que pode melhorar.</p>
+<ul class="tags"><li>Python</li><li>Power BI</li><li>Supabase</li><li>PostgreSQL</li><li>React</li><li>TypeScript</li></ul></div></div></section>
+
+<section class="s" id="projetos"><h2 data-r style="max-width:1300px;margin-inline:auto">Projetos</h2><div class="grid"></div></section>
+
+<footer id="contato"><h2 data-r>Contato</h2><div class="links" data-r>
+<a href="https://www.linkedin.com/in/rubens-hcosta/" target="_blank" rel="noopener">LinkedIn ↗</a>
+<a href="https://github.com/RubensCosta22" target="_blank" rel="noopener">GitHub ↗</a></div><p>© Rubens Costa · Projetos autorais</p></footer>
+</div>
+
+<main id="case" tabindex="-1" hidden></main>
+
+<script>
+const IMG={dash:'{{operacional-dashboard}}',turno:'{{operacional-turno}}',train:'{{rhc-training}}',ana:'{{rhc-analytics}}',trip:'{{h-ntrip}}',insp:'{{inspecto}}'};
+const C=[
+{s:'performance-operacional',t:'Performance Operacional',h:'Decisões operacionais sem esperar pelo fechamento',p:'Somar os resultados do dia e do mês levava horas e escondia os desvios enquanto a operação ainda estava acontecendo.',so:'Reunir os registros de turno, descargas e paradas em um só painel, atualizado a cada lançamento.',f:['Registro do turno','Conferência e soma','Indicadores','Decisão no pátio'],d:'Manter planilhas Excel como base inicial aproveitou o histórico que já existia. O projeto já prevê a troca futura por um banco de dados.',r:'Segundo a documentação, a atualização diária passou de 3 horas para tempo real, e a mensal, de 24 horas para tempo real. Os dados da demonstração são fictícios.',k:'Python · Flask · OpenPyXL',u:'https://dashboard-de-performance-operacional.onrender.com',l:'Ver demonstração online',i:['dash','turno'],a:['Painel com indicadores de descarga, tempo parado e produtividade por equipamento','Relatório de turno com registros de descarga e paradas'],demo:1},
+{s:'rhc-training',t:'RHC Training',h:'Acompanhar a evolução sem perder o histórico',p:'Cargas e repetições de cada treino precisam ficar guardadas e organizadas, em qualquer dispositivo.',so:'Aplicativo pensado para o celular, com histórico, sugestão de progressão, sincronização e fotos privadas.',f:['Planejar o treino','Registrar as séries','Salvar o histórico','Acompanhar a evolução'],d:'Cada pessoa só acessa os próprios dados. A sugestão de mais carga considera as repetições realmente feitas.',r:'As funções estão documentadas. Não há medição verificada de ganho de produtividade.',k:'React · PostgreSQL · PWA',u:'',i:['train'],a:['Tela do aplicativo RHC Training com o histórico de treinos']},
+{s:'rhc-analytics',t:'RHC Training Analytics',h:'Transformar registros em indicadores confiáveis',p:'Os dados de um aplicativo nem sempre chegam prontos para análise.',so:'Um fluxo que organiza os treinos registrados em um modelo de análise, para acompanhar frequência, volume e evolução.',f:['Aplicativo','Supabase','Bronze','Silver','Gold','Parquet','Power BI'],d:'Manter no catálogo exercícios nunca feitos e separar sessões, execuções e séries evita perder referências e contagens duplicadas.',r:'O relatório traz visão geral e evolução por exercício. A atualização é por cópia periódica e ainda tem etapas manuais.',k:'Python · Pandas · Parquet · Power BI',u:'https://app.powerbi.com/view?r=eyJrIjoiNzcwYTIzZTktNzY5Ni00ZTM1LWFkNTEtZWRkODRmYWM0MzczIiwidCI6IjUzM2FlNjZjLTI1NjktNGNjNS04YTZkLThiMDdhOWFlNzBlMyJ9',l:'Ver relatório no Power BI',i:['ana'],a:['Relatório do Power BI com filtros, frequência semanal e volume de treino']},
+{s:'h-ntrip',t:'H-NTrip',h:'Organizar uma viagem em um só lugar',p:'Roteiro, gastos, documentos e tarefas costumam ficar espalhados em vários lugares.',so:'Um espaço privado que reúne planejamento, orçamento, listas de tarefas e memórias da viagem.',f:['Criar a viagem','Planejar o roteiro','Controlar os gastos','Dividir tarefas','Guardar memórias'],d:'Os dados ficam separados por espaço de trabalho, documentos e fotos em armazenamento privado, e cada papel tem suas permissões.',r:'A versão 1.0.0 está documentada. Não há medição verificada de tempo economizado.',k:'Next.js · TypeScript · Supabase',u:'https://h-ntrip.rubens19962.workers.dev/',l:'Abrir o H-NTrip',i:['trip'],a:['Tela do H-NTrip com roteiro e planejamento da viagem']},
+{s:'inspecto',t:'Inspecto',h:'Padronizar inspeções e acompanhar pendências',p:'Inspeções precisam de critérios iguais, histórico e dados separados entre organizações.',so:'Auditorias com questionários, pontuação, evidências e uma análise automática feita em segundo plano.',f:['Definir critérios','Registrar a inspeção','Calcular a pontuação','Analisar as evidências','Acompanhar resultados'],d:'A análise automática roda em uma fila, para não travar a tela. Há permissões e isolamento por organização.',r:'A arquitetura e a implementação estão descritas no repositório. Implantação e resultados de negócio não foram verificados.',k:'TypeScript · Express · PostgreSQL · Redis',u:'',i:['insp'],a:['Tela do Inspecto com uma inspeção 5S'],sq:1}];
+
+const $=s=>document.querySelector(s),home=$('#home'),M=$('#case');
+const Z={t:IMG.turno,d:IMG.dash};$('.cam .t').src=Z.t;$('.cam .d').src=Z.d;
+$('.grid').innerHTML=C.map((c,n)=>`<a class="card" data-r href="#${c.s}"><img src="${IMG[c.i[0]]}" alt="${c.a[0]}" loading="lazy"><div><small>0${n+1}</small><h3>${c.t}</h3><p>${c.h}</p></div></a>`).join('');
+const io=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+const reveal=()=>document.querySelectorAll('[data-r]:not(.in)').forEach(e=>io.observe(e));reveal();
+
+function render(c){const n=C[(C.indexOf(c)+1)%C.length];
+M.innerHTML=`<a class="back" href="#projetos">← Voltar ao portfólio</a><p class="eyebrow">Estudo de caso · 0${C.indexOf(c)+1}/05</p><h1>${c.t}</h1><p class="lead">${c.h}</p>
+<ul class="tags">${c.k.split(' · ').map(x=>`<li>${x}</li>`).join('')}</ul>
+<div class="shots">${c.i.map((k,j)=>`<figure class="${c.sq?'sq':''}"><img src="${IMG[k]}" alt="${c.a[j]}"><figcaption>${c.demo?'Dados demonstrativos · ':'Captura real do projeto · '}${c.a[j]}</figcaption></figure>`).join('')}</div>
+<div class="cols"><div><h3>O problema</h3><p>${c.p}</p></div><div><h3>A solução</h3><p>${c.so}</p></div></div>
+<h3>O fluxo</h3><ol class="flow">${c.f.map(x=>`<li>${x}</li>`).join('')}</ol>
+<div class="cols"><div><h3>Decisão de projeto</h3><p>${c.d}</p></div><div><h3>Resultado</h3><p>${c.r}</p></div></div>
+<p class="act">${c.u?`<a class="cta" href="${c.u}" target="_blank" rel="noopener">${c.l} ↗</a>`:''}<a class="more" href="#${n.s}">Próximo: ${n.t} →</a></p>`}
+
+let keepY=0,shown='home';
+function route(){const h=location.hash.slice(1),c=C.find(x=>x.s===h);
+if(c){if(shown==='home')keepY=scrollY;render(c);home.hidden=true;M.hidden=false;shown='case';document.title=c.t+' · Rubens Costa';scrollTo({top:0,behavior:'instant'});M.focus({preventScroll:true})}
+else{const was=shown;home.hidden=false;M.hidden=true;shown='home';document.title='Rubens Costa · Dados e operações';
+const t=h&&document.getElementById(h);
+requestAnimationFrame(()=>{if(t&&h!=='top')t.scrollIntoView({behavior:'instant'});else if(was==='case')scrollTo({top:h==='top'?0:keepY,behavior:'instant'});tick()});reveal()}
+tick()}
+addEventListener('hashchange',route);
+
+const run=$('.run'),st=$('.stage'),rm=matchMedia('(prefers-reduced-motion:reduce)'),mob=matchMedia('(max-width:760px)');
+const caps=[...st.querySelectorAll('.cap')],dots=[...st.querySelectorAll('.rail button')];
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ss=(a,b,v)=>{const x=cl((v-a)/(b-a));return x*x*(3-2*x)},lp=(a,b,t)=>a+(b-a)*t;
+let cur=0,ready=0,pend=0;const set=(k,v)=>st.style.setProperty(k,v);
+function tick(){if(!pend){pend=1;requestAnimationFrame(frame)}}
+function frame(){pend=0;if(home.hidden)return;
+const L=run.offsetHeight-st.offsetHeight,tgt=cl(-run.getBoundingClientRect().top,0,L)/L,m=mob.matches,r=rm.matches;
+cur=(!ready||r)?tgt:lp(cur,tgt,m?.24:.15);ready=1;if(Math.abs(cur-tgt)<.0004)cur=tgt;
+const p=cur,e1=ss(.10,.28,p),e2=ss(.40,.52,p),e3=ss(.64,.78,p),z=e2*(1-e3);
+set('--bs',r?1.08:(1.04+p*.2).toFixed(4));set('--by',r?'0%':(-p*3).toFixed(3)+'%');set('--sh',(.5+e1*.5).toFixed(3));
+set('--ho',cl(1-e1*1.3).toFixed(3));set('--hy',(-e1*70).toFixed(1)+'px');set('--hs',(1-e1*.08).toFixed(4));set('--hint',cl(1-p*14).toFixed(3));
+set('--px',(m?0:lp(-13,0,e1)).toFixed(3));set('--py',(m?lp(22,0,e1):lp(41,0,e1)).toFixed(3));
+set('--ps',((m?lp(1.1,1,e1):lp(1.28,1,e1))+0).toFixed(4));set('--rx',r?'0deg':lp(7,0,e1).toFixed(2)+'deg');
+const T=m?{x:.34,y:.44,s:1.8}:{x:.26,y:.44,s:2.2};
+set('--ox',T.x*100+'%');set('--oy',T.y*100+'%');set('--tx',((.5-T.x)*z*100).toFixed(3)+'%');set('--ty',((.5-T.y)*z*100).toFixed(3)+'%');set('--zs',(1+z*(T.s-1)).toFixed(4));
+set('--s2',e3.toFixed(3));set('--hl',(z*z).toFixed(3));set('--co',(ss(.46,.52,p)*(1-ss(.62,.68,p))).toFixed(3));
+const E=[[e1,e2],[e2,e3],[e3,0]];
+caps.forEach((c,i)=>{const[en,ex]=E[i],o=cl((en-.5)*2)*cl(1-ex*2);c.style.setProperty('--o',o.toFixed(3));c.style.setProperty('--y',((1-en)*30-ex*30).toFixed(1)+'px');c.style.visibility=o>.03?'visible':'hidden'});
+const a=p>=.64?3:p>=.40?2:p>=.10?1:0;dots.forEach((b,i)=>b.setAttribute('aria-current',a===i+1?'step':'false'));
+if(cur!==tgt)tick()}
+addEventListener('scroll',tick,{passive:true});addEventListener('resize',tick);
+[.34,.58,.9].forEach((q,i)=>dots[i].onclick=()=>{const L=run.offsetHeight-st.offsetHeight;scrollTo({top:run.offsetTop+q*L,behavior:rm.matches?'instant':'smooth'})});
+route();
+</script>
+</body>
+</html>
